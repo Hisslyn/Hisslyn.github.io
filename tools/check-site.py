@@ -1,41 +1,8 @@
 #!/usr/bin/env python3
-"""check-site.py — the project baseline.
+"""Check the site for breakage. Run with: npm run check:site
 
-This repo has no test suite, so "tests green" cannot be the baseline. This script is
-the substitute: one command, one shot, an exact set of integers that can be diffed
-session over session. Run it before and after every session; the numbers must move
-only for reasons you can name.
-
-WHAT IT CHECKS
-
-  1. Link / asset existence. Every href= and src= in every .html that points at a
-     local file must resolve to a file that exists. This is the failure mode that
-     actually breaks a static site: a renamed or moved asset silently 404s on one
-     page and nothing else notices. External schemes (http, //, mailto, tel, data,
-     javascript) and pure fragments are skipped; query strings are stripped before
-     resolving.
-
-  2. CSP presence (hard invariant I4). Every page carries its own
-     <meta http-equiv="Content-Security-Policy"> because there is no server here to
-     set a header. The invariant guard cannot enforce this: it is a forbidden-pattern
-     engine with no "required pattern" concept, so a positive assertion has to live
-     in a script. See CLAUDE.md, Hard invariants -- kept outside this repo with the
-     rest of the process documents, so it will not be present in a fresh clone.
-
-  3. .nojekyll presence (hard invariant I5). Also unenforceable by hook: the guard
-     fires on Edit/Write/MultiEdit and never sees an `rm`.
-
-WHAT IT DELIBERATELY DOES NOT CHECK
-
-  Build reproducibility (regenerating each .min.* and byte-comparing it against the
-  committed twin) would enforce I1 by content rather than by hook. It is not here
-  because four of its inputs are currently gitignored, so it cannot run from a fresh
-  clone. Tracked as the `reproducible-build` row in LEDGER.md, which -- like CLAUDE.md
-  -- is kept outside this repo. Add this check once that is fixed.
-
-USAGE
-    python3 tools/check-site.py      # or: npm run check:site
-    exit 0 = clean, exit 1 = something is broken
+Reports links and assets that point at missing files, pages with no CSP meta tag, and a
+missing .nojekyll. External links are skipped. Exits 1 on a broken link or missing .nojekyll.
 """
 import os
 import re
@@ -50,15 +17,9 @@ CSP = 'http-equiv="Content-Security-Policy"'
 
 
 def tracked_html(root):
-    """The HTML files git tracks -- which is exactly the set GitHub Pages serves.
+    """HTML files tracked by git and still on disk, which is what GitHub Pages serves.
 
-    Walking the filesystem used to be equivalent, and stopped being so once parts of
-    the tree became gitignored-and-untracked. A page left on disk but out of the repo
-    is not deployed, so counting it produces a permanently red baseline for something
-    no visitor can reach -- and a permanently red baseline is an ignored baseline.
-
-    Returns None if git cannot answer (no git, no repo, a tarball export), so the
-    caller can fall back to the filesystem walk.
+    Returns None if git cannot answer, so the caller can walk the filesystem instead.
     """
     try:
         proc = subprocess.run(
@@ -68,7 +29,8 @@ def tracked_html(root):
     except (OSError, subprocess.CalledProcessError):
         return None
     names = [n for n in proc.stdout.decode("utf-8").split("\0") if n]
-    return sorted(os.path.join(root, n) for n in names) or None
+    paths = (os.path.join(root, n) for n in names)
+    return sorted(p for p in paths if os.path.exists(p)) or None
 
 
 def html_files(root):

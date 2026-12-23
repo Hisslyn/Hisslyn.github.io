@@ -11,35 +11,28 @@ Built with plain HTML, CSS, and vanilla JavaScript — no frameworks.
 | `index.html` | Landing / welcome page |
 | `cv.html` | CV and resume |
 | `projects.html` | Projects showcase |
-| `riotproject.html` | League of Legends summoner lookup (Riot API) |
-| `merch.html` | Merchandise page |
+| `riotproject.html` | League of Legends summoner lookup (form only, not connected yet) |
+| `merch.html` | Merchandise page (coming soon) |
 | `translate.html` | Translation services — dynamic pricing, multi-block requests, multilingual UI (EN/RU/HY) |
 | `contactme.html` | Contact form (Formspree) |
 | `submitted-translate.html` | Translation request confirmation page |
+| `anonymous.html` | Imageboard-style joke page |
+| `secret.html` | Easter-egg password page |
+| `timer.html` | Two-bar countdown timer, reached from the secret page |
+| `universe/` | 3D solar-system version of the site navigation (Three.js) |
 
 ## Structure
 
 ```
+index.html        Redirect to src/pages/index.html
 src/
-  pages/              HTML pages
-  css/
-    fonts.css         @font-face declarations (Fira Code, Roboto)
-    styles.css        Main dark-theme stylesheet
-    styles.min.css    Built artifact (fonts + styles combined)
-    components/
-      translate.css   Standalone light-theme stylesheet for translate.html
-      translate.min.css  Built artifact
-  js/
-    lang.js           i18n + dynamic form logic for translate.html
-    lang.min.js       Built artifact
-assets/
-  fonts/              Self-hosted woff2 files
-  icons/              Flag icons (gb.png, ru.png, am.png)
-  images/             logo.webp
-data/
-  en.json             English i18n strings
-  ru.json             Russian i18n strings
-  hy.json             Armenian i18n strings
+  pages/          HTML pages
+  css/            styles.css (dark theme), fonts.css, components/ (per-page styles)
+  js/             One script per feature: audio, drawer, lang, secret, timer
+universe/         3D scene and its portal page, edited directly and not minified
+assets/           Audio, fonts, icons, images
+data/             Translations (en, ru, hy) and the audio playlist
+tools/            check-site.py, the link and CSP checker
 ```
 
 ## Build
@@ -51,12 +44,8 @@ npm install
 npm run build
 ```
 
-Pages load `.min.css` and `.min.js` — never source files directly.
+Pages load `.min.css` and `.min.js` — never source files directly. To check for broken links and missing CSP tags, run `npm run check:site`.
 
 ## Deployment
 
 Served automatically via GitHub Pages from the `main` branch. The root `index.html` is a redirect shim that sends visitors to `src/pages/index.html`.
-
-## For AI assistants
-
-The full technical reference — architecture decisions, CSS variables, i18n system details, known placeholders, security header rules, and things not to change — lives in `CLAUDE.md`, alongside the project ledger and the deferred-check queue. Those are working documents rather than site content, so they are kept out of this repo and are not published with the site. `docs/` carries the per-file documentation of the source itself and is tracked here.
