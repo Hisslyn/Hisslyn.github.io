@@ -5,113 +5,165 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anonymous | Azat Yeranosyan</title>
     <meta name="description" content="Proud anonymous contributor. Credentials redacted for operational security.">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
-    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
+    <meta property="og:title" content="Anonymous | Azat Yeranosyan">
+    <meta property="og:description" content="Proud anonymous contributor. Credentials redacted for operational security.">
+    <!-- partial:head -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#040906">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:site_name" content="Azat Yeranosyan">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://hisslyn.github.io/assets/images/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
     <link rel="preload" href="../../assets/fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/styles.min.css">
+    <script src="../js/site.min.js" defer></script>
+    <!-- /partial:head -->
     <link rel="stylesheet" href="../css/components/anonymous.min.css">
+    <script src="../js/anonymous.min.js" defer></script>
 </head>
 <body>
+    <!-- partial:header -->
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <header class="dark-header">
-        <div class="logo-container">
-            <a href="index.html">
-                <img src="../../assets/images/logo.webp" alt="Azat Yeranosyan – home" class="logo" width="100" height="100">
-            </a>
-        </div>
-        <nav aria-label="Main navigation">
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="cv.html">CV</a></li>
-                <li><a href="merch.html">Merch</a></li>
-                <li><a href="riotproject.html">Riot Project</a></li>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="../../assets/images/logo.webp" alt="" width="40" height="40">
+            <span>Azat Yeranosyan</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <ul>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="contactme.html">Contact Me</a></li>
-                <li><a href="secret.html">Super Secret</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="chess.html">Chess</a></li>
                 <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
-                <li><a href="anonymous.html" class="active">Anonymous</a></li>
+                <li><a href="contactme.html">Contact</a></li>
             </ul>
         </nav>
+        <a class="menu-button" href="#site-map" data-menu-open>Menu <kbd>/</kbd></a>
     </header>
-    <main id="main-content">
-        <section id="anonymous" aria-label="Anonymous contributor profile">
-
-            <svg class="anon-silhouette" width="72" height="72" viewBox="0 0 72 72" aria-hidden="true" focusable="false" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <dialog id="menu" class="menu" aria-label="All pages">
+        <div class="menu__bar">
+            <label class="visually-hidden" for="menu-filter">Filter pages</label>
+            <input id="menu-filter" type="text" placeholder="Where to?" autocomplete="off" spellcheck="false">
+            <button type="button" class="menu__close" data-menu-close>Close</button>
+        </div>
+        <ul class="menu__list">
+            <li><a href="index.html"><strong>Home</strong><span>Start here</span></a></li>
+            <li><a href="projects.html"><strong>Projects</strong><span>Models, games and data</span></a></li>
+            <li><a href="cv.html"><strong>CV</strong><span>Work, study, languages</span></a></li>
+            <li><a href="chess.html"><strong>Chess</strong><span>Play against this website</span></a></li>
+            <li><a href="../../universe/transition.html?to=universe"><strong>Universe</strong><span>The same site, in orbit</span></a></li>
+            <li><a href="contactme.html"><strong>Contact</strong><span>Send me a message</span></a></li>
+            <li><a href="riotproject.html"><strong>Riot Project</strong><span>League, TFT and Valorant in Postgres</span></a></li>
+            <li><a href="translate.html"><strong>Translation</strong><span>English, Russian, Armenian</span></a></li>
+            <li><a href="merch.html"><strong>Merch</strong><span>Not for sale yet</span></a></li>
+            <li><a href="anonymous.html" aria-current="page"><strong>Anonymous</strong><span>Mostly redacted</span></a></li>
+            <li><a href="secret.html"><strong>Super Secret</strong><span>Bring the password</span></a></li>
+        </ul>
+        <p class="menu__empty" hidden>No page by that name.</p>
+    </dialog>
+    <!-- /partial:header -->
+    <main id="main-content" class="anon">
+        <header class="anon-head">
+            <svg class="anon-silhouette" width="72" height="72" viewBox="0 0 72 72" aria-hidden="true" focusable="false" fill="none">
                 <circle cx="36" cy="22" r="12" fill="currentColor"/>
-                <path d="M10 64c0-14.36 11.64-26 26-26s26 11.64 26 26" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
-                <rect x="0" y="0" width="72" height="72" rx="36" stroke="currentColor" stroke-width="2" fill="none" opacity="0.4"/>
-                <line x1="14" y1="14" x2="58" y2="58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+                <path d="M10 64c0-14.36 11.64-26 26-26s26 11.64 26 26" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="36" cy="36" r="35" stroke="currentColor" stroke-width="2"/>
+                <path d="M14 14l44 44" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
             </svg>
+            <h1>Anonymous</h1>
+        </header>
 
-            <div class="anon-terminal">
-                <div class="anon-terminal__bar">
-                    <span class="anon-terminal__dot"></span>
-                    <span class="anon-terminal__dot"></span>
-                    <span class="anon-terminal__dot"></span>
-                    <span>anonymous@4chan ~ /contributions</span>
-                </div>
-                <div class="anon-terminal__body">
-
-                    <div class="anon-post">
-                        <div class="anon-post__header">
-                            <span class="anon-post__name">Anonymous</span>
-                            <span class="anon-post__id">ID: <span class="redacted" aria-label="redacted" title="classified">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span>
-                            <span class="anon-post__no">#<span class="redacted" aria-label="post number redacted" title="classified">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span>
-                        </div>
-
-                        <span class="greentext">&gt;be me</span>
-                        <span class="greentext">&gt;prolific open-source contributor, top 0.0001% globally</span>
-                        <span class="greentext">&gt;so many commits GitHub shadow-banned my account for making others look bad</span>
-                        <span class="greentext">&gt;had to go undercover for the safety of the ecosystem</span>
-                        <span class="greentext">&gt;you wouldn't understand</span>
-                    </div>
-
-                    <div class="anon-post">
-                        <div class="anon-post__header">
-                            <span class="anon-post__name">Anonymous</span>
-                            <span class="anon-post__id">ID: <span class="redacted" aria-label="redacted" title="classified">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span>
-                        </div>
-
-                        <p>Verified credentials (declassified — eyes only):</p>
-                        <ul class="anon-credentials">
-                            <li>Principal Maintainer, <span class="redacted" aria-label="redacted" title="classified">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></li>
-                            <li>Lead Architect, The Internet (v2.0 draft, shelved for political reasons)</li>
-                            <li>Retired — <span class="redacted" aria-label="redacted" title="classified">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Stack Overflow answers (all correct, all deleted by moderators on day 1)</li>
-                            <li>14-time recipient of the <span class="redacted" aria-label="redacted" title="classified">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Award for Excellence in Anonymous Excellence</li>
-                            <li>Currently under NDA regarding a project that definitely exists</li>
-                        </ul>
-                    </div>
-
-                    <div class="anon-cta-block">
-                        <span class="anon-cta-label">Verified portfolio — classified clearance required</span>
-                        <a
-                            class="anon-cta-link"
-                            href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="View the full scope of anonymous contributions (opens in new tab)"
-                        ><span>[ VIEW FULL CONTRIBUTION HISTORY ]</span></a>
-                        <p class="anon-disclaimer">
-                            By clicking, you confirm you hold Tier-4 clearance or higher.<br>
-                            The author accepts no responsibility for what you are about to witness.
-                        </p>
-                    </div>
-
-                </div>
+        <div class="anon-terminal">
+            <div class="anon-terminal__bar">
+                <span class="anon-terminal__dot"></span>
+                <span class="anon-terminal__dot"></span>
+                <span class="anon-terminal__dot"></span>
+                <span>anonymous@4chan ~ /contributions</span>
             </div>
+            <div class="anon-terminal__body">
 
-        </section>
+                <article class="anon-post">
+                    <p class="anon-post__header">
+                        <strong>Anonymous</strong>
+                        <span>ID: <button type="button" class="redacted" data-size="8">redacted</button></span>
+                        <span class="anon-post__no">#<button type="button" class="redacted" data-size="7">post number redacted</button></span>
+                    </p>
+                    <p class="greentext">&gt;be me</p>
+                    <p class="greentext">&gt;prolific open-source contributor, top 0.0001% globally</p>
+                    <p class="greentext">&gt;so many commits GitHub shadow-banned my account for making others look bad</p>
+                    <p class="greentext">&gt;had to go undercover for the safety of the ecosystem</p>
+                    <p class="greentext">&gt;you wouldn't understand</p>
+                </article>
+
+                <article class="anon-post">
+                    <p class="anon-post__header">
+                        <strong>Anonymous</strong>
+                        <span>ID: <button type="button" class="redacted" data-size="8">redacted</button></span>
+                    </p>
+                    <p>Verified credentials (declassified — eyes only):</p>
+                    <ul class="anon-credentials">
+                        <li>Principal Maintainer, <button type="button" class="redacted" data-size="18">redacted</button></li>
+                        <li>Lead Architect, The Internet (v2.0 draft, shelved for political reasons)</li>
+                        <li>Retired — <button type="button" class="redacted" data-size="12">redacted</button> Stack Overflow answers (all correct, all deleted by moderators on day 1)</li>
+                        <li>14-time recipient of the <button type="button" class="redacted" data-size="14">redacted</button> Award for Excellence in Anonymous Excellence</li>
+                        <li>Currently under NDA regarding a project that definitely exists</li>
+                    </ul>
+                </article>
+
+                <p class="anon-status" id="anon-status" role="status"></p>
+
+                <div class="anon-cta">
+                    <p>Verified portfolio — classified clearance required</p>
+                    <a class="anon-cta__link" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" aria-label="View full contribution history (opens in new tab)">[ VIEW FULL CONTRIBUTION HISTORY ]</a>
+                    <p class="anon-disclaimer">By clicking, you confirm you hold Tier-4 clearance or higher.<br>The author accepts no responsibility for what you are about to witness.</p>
+                </div>
+
+            </div>
+        </div>
     </main>
-    <footer>
-        <p>© 2026 Azat Yeranosyan | Built with HTML &amp; CSS</p>
+    <!-- partial:footer -->
+    <footer class="site-footer" id="site-map">
+        <nav aria-label="All pages">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="chess.html">Chess</a></li>
+                <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
+                <li><a href="contactme.html">Contact</a></li>
+                <li><a href="riotproject.html">Riot Project</a></li>
+                <li><a href="translate.html">Translation</a></li>
+                <li><a href="merch.html">Merch</a></li>
+                <li><a href="anonymous.html" aria-current="page">Anonymous</a></li>
+                <li><a href="secret.html">Super Secret</a></li>
+            </ul>
+        </nav>
+        <ul class="site-footer__out">
+            <li><a href="https://github.com/Hisslyn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/azat-yeranosyan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+        <p>© 2026 Azat Yeranosyan. Designed and built with Claude Opus 5.6, in plain HTML, CSS and JavaScript.</p>
     </footer>
-    <audio id="bg-audio" muted playsinline preload="none">
-        <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
-    </audio>
-    <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">🔇</button>
-    <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
-    <button id="audio-next" type="button" aria-label="Next track">⏭</button>
+    <div class="player" data-muted="true">
+        <audio id="bg-audio" muted playsinline preload="none">
+            <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
+        </audio>
+        <button id="audio-next" type="button" aria-label="Next track">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3v10l7-5zM10 3v10h2.5V3z" fill="currentColor"/></svg>
+        </button>
+        <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
+        <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">
+            <span class="player__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="player__label" aria-hidden="true">Music</span>
+        </button>
+    </div>
     <script src="../js/audio.min.js" defer></script>
     <div class="drawer" id="promo-drawer">
         <div id="drawer-panel" class="drawer__panel">
@@ -120,5 +172,6 @@
         <button id="drawer-toggle" class="drawer__toggle" type="button" aria-expanded="false" aria-controls="drawer-panel" aria-label="Open promo panel">&gt;</button>
     </div>
     <script src="../js/drawer.min.js" defer></script>
+    <!-- /partial:footer -->
 </body>
 </html>

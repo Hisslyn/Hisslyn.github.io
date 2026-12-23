@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 184 200">
+  <g id="graduate">
+    <path fill="#102018" d="M104 46C70 48 50 78 38 124L17 156l16 19 67 22 67-22 16-19-21-32C151 80 136 50 104 46z"/>
+    <path fill="#3ddc84" d="M57 82C48 98 43 112 38 124L17 156l16 19-7-19 19-30zM102 78 63 95 37 147l16 25 43 18 4 7v-11l-40-21-12-19 21-45 33-14zM70 112l7 38 14 20-18-15z"/>
+    <path fill="#040906" d="M102 87 69 101l-21 45 12 19 40 21 40-21 12-19-19-45z"/>
+    <path fill="#3ddc84" d="M70 112l7 38 14 20-18-15z"/>
+    <path fill="#ffb067" d="M143 80c9 16 15 32 19 44l21 32-16 19 7-19-19-30zM102 78l37 17 24 52-16 25-43 18-4 7v-11l40-21 12-19-19-45-31-14zM130 112l-7 38-14 20 18-15z"/>
+    <g transform="rotate(-7 100 50)">
+      <path fill="#9db8a8" d="M58 50v24c12 9 26 13 43 13s31-4 43-13V50z"/>
+      <path fill="#e4f1e8" d="M101 8 184 38 101 68 18 38z"/>
+      <path fill="#9db8a8" d="M18 38l83 30 83-30v5l-83 31-83-31z"/>
+      <path fill="none" stroke="#ffb067" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M101 37 36 45v27"/>
+      <path fill="#ffb067" d="M36 70c-5 6-7 13-6 21 5 2 8 2 12 0 1-8-1-15-6-21z"/>
+      <ellipse fill="#ffb067" cx="101" cy="37" rx="6" ry="3"/>
+    </g>
+  </g>
+</svg>

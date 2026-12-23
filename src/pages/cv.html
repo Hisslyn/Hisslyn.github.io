@@ -5,119 +5,235 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV | Azat Yeranosyan</title>
     <meta name="description" content="CV of Azat Yeranosyan – education, work experience, skills, and certifications.">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
-    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
+    <meta property="og:title" content="CV | Azat Yeranosyan">
+    <meta property="og:description" content="CV of Azat Yeranosyan – education, work experience, skills, and certifications.">
+    <!-- partial:head -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#040906">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:site_name" content="Azat Yeranosyan">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://hisslyn.github.io/assets/images/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
     <link rel="preload" href="../../assets/fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/styles.min.css">
+    <script src="../js/site.min.js" defer></script>
+    <!-- /partial:head -->
+    <link rel="stylesheet" href="../css/components/cv.min.css">
+    <script src="../js/cv.min.js" defer></script>
 </head>
 <body>
+    <!-- partial:header -->
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <header class="dark-header">
-        <div class="logo-container">
-            <a href="index.html">
-                <img src="../../assets/images/logo.webp" alt="Azat Yeranosyan – home" class="logo" width="100" height="100">
-            </a>
-        </div>
-        <nav aria-label="Main navigation">
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="cv.html" class="active">CV</a></li>
-                <li><a href="merch.html">Merch</a></li>
-                <li><a href="riotproject.html">Riot Project</a></li>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="../../assets/images/logo.webp" alt="" width="40" height="40">
+            <span>Azat Yeranosyan</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <ul>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="contactme.html">Contact Me</a></li>
-                <li><a href="secret.html">Super Secret</a></li>
+                <li><a href="cv.html" aria-current="page">CV</a></li>
+                <li><a href="chess.html">Chess</a></li>
                 <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
-                <li><a href="anonymous.html">Anonymous</a></li>
+                <li><a href="contactme.html">Contact</a></li>
             </ul>
         </nav>
+        <a class="menu-button" href="#site-map" data-menu-open>Menu <kbd>/</kbd></a>
     </header>
-    <main id="main-content">
-        <section id="profile">
+    <dialog id="menu" class="menu" aria-label="All pages">
+        <div class="menu__bar">
+            <label class="visually-hidden" for="menu-filter">Filter pages</label>
+            <input id="menu-filter" type="text" placeholder="Where to?" autocomplete="off" spellcheck="false">
+            <button type="button" class="menu__close" data-menu-close>Close</button>
+        </div>
+        <ul class="menu__list">
+            <li><a href="index.html"><strong>Home</strong><span>Start here</span></a></li>
+            <li><a href="projects.html"><strong>Projects</strong><span>Models, games and data</span></a></li>
+            <li><a href="cv.html" aria-current="page"><strong>CV</strong><span>Work, study, languages</span></a></li>
+            <li><a href="chess.html"><strong>Chess</strong><span>Play against this website</span></a></li>
+            <li><a href="../../universe/transition.html?to=universe"><strong>Universe</strong><span>The same site, in orbit</span></a></li>
+            <li><a href="contactme.html"><strong>Contact</strong><span>Send me a message</span></a></li>
+            <li><a href="riotproject.html"><strong>Riot Project</strong><span>League, TFT and Valorant in Postgres</span></a></li>
+            <li><a href="translate.html"><strong>Translation</strong><span>English, Russian, Armenian</span></a></li>
+            <li><a href="merch.html"><strong>Merch</strong><span>Not for sale yet</span></a></li>
+            <li><a href="anonymous.html"><strong>Anonymous</strong><span>Mostly redacted</span></a></li>
+            <li><a href="secret.html"><strong>Super Secret</strong><span>Bring the password</span></a></li>
+        </ul>
+        <p class="menu__empty" hidden>No page by that name.</p>
+    </dialog>
+    <!-- /partial:header -->
+    <main id="main-content" class="cv">
+        <header class="cv-head">
             <h1>Azat Yeranosyan</h1>
-            <p>
-                <a href="mailto:azatyer99@gmail.com">Email</a><span aria-hidden="true"> | </span><a href="tel:+37455991610">(+374 55) 99 16 10</a><span aria-hidden="true"> | </span><a href="https://www.linkedin.com/in/azat-yeranosyan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </p>
-        </section>
-        <section id="about">
-            <h2>About Me</h2>
-            <p>
-                American University of Armenia graduate in Business, current Computer Science Master's student, TUMO alumni, and war veteran. Experienced in managing a company distributing internet services, with skills in strategic planning and service optimization.
-            </p>
-        </section>
+            <p class="cv-about">Business graduate of the American University of Armenia, current Master's student in Computer Science, TUMO alumnus and war veteran. Experienced in managing a company that distributes internet services, with skills in strategic planning and service optimization.</p>
+            <ul class="cv-contact">
+                <li><a href="mailto:azatyer99@gmail.com">azatyer99@gmail.com</a></li>
+                <li><a href="tel:+37455991610">(+374 55) 99 16 10</a></li>
+                <li><a href="https://www.linkedin.com/in/azat-yeranosyan/" target="_blank" rel="noopener noreferrer"><span class="cv-screen">LinkedIn</span><span class="cv-print">linkedin.com/in/azat-yeranosyan</span></a></li>
+                <li class="cv-print">hisslyn.github.io</li>
+            </ul>
+            <button type="button" class="button" id="cv-print" hidden>Print or save as PDF</button>
+        </header>
 
-        <section id="work-experience">
-            <h2>Work Experience</h2>
-            <h3>Vice-President at MIOM LLC</h3>
-            <p class="cv-date">Sep 2022 – Present</p>
-            <ul>
-                <li>Analyzed competitors' services and improved company offerings.</li>
-                <li>Created product characteristics' normativities to ensure service quality.</li>
-                <li>Enhanced network infrastructure and service reliability.</li>
-                <li>Developed strategic plans and managed budget allocation.</li>
-            </ul>
-        </section>
+        <div class="cv-chart">
+            <div class="cv-axis" aria-hidden="true">
+                <span>2015</span><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span>
+                <b>now</b>
+            </div>
 
-        <section id="education">
-            <h2>Education</h2>
-            <ul>
-                <li><strong>Masters in Computer Science</strong>, American University of Armenia (2025-2027)</li>
-                <li><strong>Bachelor of Arts in Business</strong>, American University of Armenia (2018-2019, 2021-2024)</li>
-                <li><strong>Sales Training</strong>, Grant Cardone University (2021-2022)</li>
-                <li><strong>TUMO Creative Technologies Center</strong> (2015-2018)</li>
-            </ul>
-        </section>
+            <section id="work-experience" aria-labelledby="work-heading">
+                <div class="cv-row">
+                    <h2 id="work-heading">Work experience</h2>
+                    <div class="cv-track" aria-hidden="true"></div>
+                </div>
+                <div class="cv-row">
+                    <div class="cv-entry">
+                        <h3>Vice-President at MIOM LLC</h3>
+                        <p class="data"><time datetime="2022-09">Sep 2022</time> – Present</p>
+                        <ul>
+                            <li>Analyzed competitors' services and improved company offerings.</li>
+                            <li>Created standards for product characteristics to ensure service quality.</li>
+                            <li>Enhanced network infrastructure and service reliability.</li>
+                            <li>Developed strategic plans and managed budget allocation.</li>
+                        </ul>
+                    </div>
+                    <div class="cv-track" aria-hidden="true"><i class="cv-bar cv-bar--miom"></i></div>
+                </div>
+            </section>
 
-        <section id="certifications">
-            <h2>Certifications</h2>
-            <ul>
-                <li>Best Capstone Award (AUA)</li>
-                <li>Google Analytics</li>
-                <li>Sales Fundamentals (GCU)</li>
-                <li>Understanding Buyers Psychology (GCU)</li>
-                <li>Japanese N5 Language Proficiency</li>
-            </ul>
-        </section>
+            <section id="education" aria-labelledby="education-heading">
+                <div class="cv-row">
+                    <h2 id="education-heading">Education</h2>
+                    <div class="cv-track" aria-hidden="true"></div>
+                </div>
+                <div class="cv-row">
+                    <div class="cv-entry">
+                        <h3>Master's in Computer Science</h3>
+                        <p>American University of Armenia</p>
+                        <p class="data">2025–2027</p>
+                    </div>
+                    <div class="cv-track" aria-hidden="true"><i class="cv-bar cv-bar--ms"></i></div>
+                </div>
+                <div class="cv-row">
+                    <div class="cv-entry">
+                        <h3>Bachelor of Arts in Business</h3>
+                        <p>American University of Armenia</p>
+                        <p class="data">2018–2019, 2021–2024</p>
+                    </div>
+                    <div class="cv-track" aria-hidden="true"><i class="cv-bar cv-bar--ba1"></i><i class="cv-bar cv-bar--ba2"></i></div>
+                </div>
+                <div class="cv-row">
+                    <div class="cv-entry">
+                        <h3>Sales Training</h3>
+                        <p>Grant Cardone University</p>
+                        <p class="data">2021–2022</p>
+                    </div>
+                    <div class="cv-track" aria-hidden="true"><i class="cv-bar cv-bar--gcu"></i></div>
+                </div>
+                <div class="cv-row">
+                    <div class="cv-entry">
+                        <h3>TUMO Creative Technologies Center</h3>
+                        <p class="data">2015–2018</p>
+                    </div>
+                    <div class="cv-track" aria-hidden="true"><i class="cv-bar cv-bar--tumo"></i></div>
+                </div>
+            </section>
+            <p class="cv-key" aria-hidden="true">Study is drawn to the nearest year. The shaded band is my time at MIOM.</p>
+        </div>
 
-        <section id="skills">
-            <h2>Skills</h2>
-            <h3>Computer Skills</h3>
-            <ul>
-                <li>Microsoft, Google, Adobe applications (Advanced)</li>
-                <li>3D Graphic Designing, Game Development, Animation, Canva Design (Amateur)</li>
-            </ul>
-            <h3>Programming Skills</h3>
-            <ul>
-                <li>Python, JavaScript, Unity Engine (Advanced)</li>
-                <li>C++, C#, Java, HTML, CSS, Docker, SQL, UI/UX design (Amateur)</li>
-            </ul>
-        </section>
+        <div class="cv-more">
+            <section id="skills" aria-labelledby="skills-heading">
+                <h2 id="skills-heading">Skills</h2>
+                <table>
+                    <thead>
+                        <tr><td></td><th scope="col">Advanced</th><th scope="col">Amateur</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Programming</th>
+                            <td>Python, JavaScript, Unity Engine</td>
+                            <td>C++, C#, Java, HTML, CSS, Docker, SQL, UI/UX design</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Computer</th>
+                            <td>Microsoft, Google and Adobe applications</td>
+                            <td>3D graphic design, game development, animation, Canva design</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
 
-        <section id="languages">
-            <h2>Languages</h2>
-            <ul>
-                <li>English, Russian, Armenian (Fluent)</li>
-                <li>Japanese (Amateur – N5 Level)</li>
-            </ul>
-        </section>
+            <section id="certifications" aria-labelledby="certifications-heading">
+                <h2 id="certifications-heading">Awards and certifications</h2>
+                <ul>
+                    <li>Best Capstone Award <span>American University of Armenia</span></li>
+                    <li>Google Analytics</li>
+                    <li>Sales Fundamentals <span>Grant Cardone University</span></li>
+                    <li>Understanding Buyers Psychology <span>Grant Cardone University</span></li>
+                    <li>Japanese N5 Language Proficiency</li>
+                </ul>
+            </section>
+
+            <section id="languages" aria-labelledby="languages-heading">
+                <h2 id="languages-heading">Languages</h2>
+                <ul>
+                    <li>English, Russian, Armenian <span>Fluent</span></li>
+                    <li>Japanese <span>Amateur, N5 level</span></li>
+                </ul>
+            </section>
+        </div>
     </main>
-    <footer>
-        <p>© 2026 Azat Yeranosyan | Built with HTML &amp; CSS</p>
+    <!-- partial:footer -->
+    <footer class="site-footer" id="site-map">
+        <nav aria-label="All pages">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="cv.html" aria-current="page">CV</a></li>
+                <li><a href="chess.html">Chess</a></li>
+                <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
+                <li><a href="contactme.html">Contact</a></li>
+                <li><a href="riotproject.html">Riot Project</a></li>
+                <li><a href="translate.html">Translation</a></li>
+                <li><a href="merch.html">Merch</a></li>
+                <li><a href="anonymous.html">Anonymous</a></li>
+                <li><a href="secret.html">Super Secret</a></li>
+            </ul>
+        </nav>
+        <ul class="site-footer__out">
+            <li><a href="https://github.com/Hisslyn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/azat-yeranosyan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+        <p>© 2026 Azat Yeranosyan. Designed and built with Claude Opus 5.6, in plain HTML, CSS and JavaScript.</p>
     </footer>
-    <audio id="bg-audio" muted playsinline preload="none">
-        <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
-    </audio>
-    <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">🔇</button>
-    <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
-    <button id="audio-next" type="button" aria-label="Next track">⏭</button>
+    <div class="player" data-muted="true">
+        <audio id="bg-audio" muted playsinline preload="none">
+            <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
+        </audio>
+        <button id="audio-next" type="button" aria-label="Next track">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3v10l7-5zM10 3v10h2.5V3z" fill="currentColor"/></svg>
+        </button>
+        <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
+        <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">
+            <span class="player__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="player__label" aria-hidden="true">Music</span>
+        </button>
+    </div>
     <script src="../js/audio.min.js" defer></script>
     <div class="drawer" id="promo-drawer">
         <div id="drawer-panel" class="drawer__panel">
-            <a href="cv.html"><img data-src="../../assets/images/hire-me.webp" alt="Hire me" width="220" height="218"></a>
+            <a href="cv.html" aria-current="page"><img data-src="../../assets/images/hire-me.webp" alt="Hire me" width="220" height="218"></a>
         </div>
         <button id="drawer-toggle" class="drawer__toggle" type="button" aria-expanded="false" aria-controls="drawer-panel" aria-label="Open promo panel">&gt;</button>
     </div>
     <script src="../js/drawer.min.js" defer></script>
+    <!-- /partial:footer -->
 </body>
 </html>

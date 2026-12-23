@@ -5,73 +5,162 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Translation Services | Azat Yeranosyan</title>
     <meta name="description" content="Request document, website, subtitle, or certified translation services.">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action https://formspree.io">
+    <meta property="og:title" content="Translation Services | Azat Yeranosyan">
+    <meta property="og:description" content="Request document, website, subtitle, or certified translation services.">
+    <!-- partial:head -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#040906">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:site_name" content="Azat Yeranosyan">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://hisslyn.github.io/assets/images/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+    <link rel="preload" href="../../assets/fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/styles.min.css">
+    <script src="../js/site.min.js" defer></script>
+    <!-- /partial:head -->
     <link rel="stylesheet" href="../css/components/translate.min.css">
-    <script defer src="../js/lang.min.js"></script>
+    <script src="../js/lang.min.js" defer></script>
 </head>
 <body>
+    <!-- partial:header -->
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <main id="main-content">
-        <nav aria-label="Main navigation">
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="cv.html">CV</a></li>
-                <li><a href="merch.html">Merch</a></li>
-                <li><a href="riotproject.html">Riot Project</a></li>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="../../assets/images/logo.webp" alt="" width="40" height="40">
+            <span>Azat Yeranosyan</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <ul>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="contactme.html">Contact Me</a></li>
-                <li><a href="secret.html">Super Secret</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="chess.html">Chess</a></li>
                 <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
-                <li><a href="anonymous.html">Anonymous</a></li>
+                <li><a href="contactme.html">Contact</a></li>
             </ul>
         </nav>
-        <div class="lang-switch">
-            <img src="../../assets/icons/gb.png" alt="Switch to English" data-lang="en" class="lang-icon" width="32" height="20" tabindex="0" role="button">
-            <img src="../../assets/icons/ru.png" alt="Switch to Russian" data-lang="ru" class="lang-icon" width="32" height="20" tabindex="0" role="button">
-            <img src="../../assets/icons/am.png" alt="Switch to Armenian" data-lang="hy" class="lang-icon" width="32" height="20" tabindex="0" role="button">
+        <a class="menu-button" href="#site-map" data-menu-open>Menu <kbd>/</kbd></a>
+    </header>
+    <dialog id="menu" class="menu" aria-label="All pages">
+        <div class="menu__bar">
+            <label class="visually-hidden" for="menu-filter">Filter pages</label>
+            <input id="menu-filter" type="text" placeholder="Where to?" autocomplete="off" spellcheck="false">
+            <button type="button" class="menu__close" data-menu-close>Close</button>
+        </div>
+        <ul class="menu__list">
+            <li><a href="index.html"><strong>Home</strong><span>Start here</span></a></li>
+            <li><a href="projects.html"><strong>Projects</strong><span>Models, games and data</span></a></li>
+            <li><a href="cv.html"><strong>CV</strong><span>Work, study, languages</span></a></li>
+            <li><a href="chess.html"><strong>Chess</strong><span>Play against this website</span></a></li>
+            <li><a href="../../universe/transition.html?to=universe"><strong>Universe</strong><span>The same site, in orbit</span></a></li>
+            <li><a href="contactme.html"><strong>Contact</strong><span>Send me a message</span></a></li>
+            <li><a href="riotproject.html"><strong>Riot Project</strong><span>League, TFT and Valorant in Postgres</span></a></li>
+            <li><a href="translate.html" aria-current="page"><strong>Translation</strong><span>English, Russian, Armenian</span></a></li>
+            <li><a href="merch.html"><strong>Merch</strong><span>Not for sale yet</span></a></li>
+            <li><a href="anonymous.html"><strong>Anonymous</strong><span>Mostly redacted</span></a></li>
+            <li><a href="secret.html"><strong>Super Secret</strong><span>Bring the password</span></a></li>
+        </ul>
+        <p class="menu__empty" hidden>No page by that name.</p>
+    </dialog>
+    <!-- /partial:header -->
+    <main id="main-content" class="translate">
+        <div class="languages" role="group" aria-label="Page language">
+            <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+            <button type="button" data-lang="ru" lang="ru" aria-pressed="false">Русский</button>
+            <button type="button" data-lang="hy" lang="hy" aria-pressed="false">Հայերեն</button>
         </div>
 
-        <h1 id="page-title">Translation Services</h1>
-        <p id="page-description">Select a service and describe your request below.</p>
+        <header class="translate-head">
+            <h1 id="page-title" data-i18n="pageTitle">Translation Services</h1>
+            <p id="page-description" class="lede" data-i18n="pageDescription">Select a service and describe your request below.</p>
+        </header>
 
-        <form id="request-form" action="https://formspree.io/f/mwpkndan" method="POST">
+        <form id="request-form" class="order" action="https://formspree.io/f/mwpkndan" method="POST">
             <input type="hidden" name="_next" value="https://hisslyn.github.io/src/pages/submitted-translate.html">
 
-            <div id="requests-container">
-                <div class="request-block">
-                    <div class="request-buttons">
-                        <button type="button" class="add-btn" aria-label="Add request">+</button>
-                    </div>
-
-                    <label id="label-service" data-i18n="labelService" for="service">Choose a translation service:</label>
-                    <select id="service" name="service[]" required>
-                        <option value="document">Document Translation – $1</option>
-                        <option value="website">Website Translation – $2</option>
-                        <option value="subtitles">Subtitle Translation – $3</option>
-                        <option value="certified">Certified Translation – $5</option>
-                        <option value="interpretation">Live Interpretation – $10</option>
-                        <option value="other">Other</option>
-                    </select>
-
-                    <label id="label-description" data-i18n="labelDescription" for="description">Please describe what you want:</label>
-                    <textarea id="description" name="description[]" rows="4" required></textarea>
+            <div class="order__requests">
+                <div id="requests-container">
+                    <fieldset class="request-block">
+                        <legend><span data-i18n="requestLabel">Request</span> <span class="request-number">1</span></legend>
+                        <div class="field">
+                            <label data-i18n="labelService" for="service">Choose a translation service:</label>
+                            <select id="service" name="service[]" required>
+                                <option value="document">Document Translation – $1</option>
+                                <option value="website">Website Translation – $2</option>
+                                <option value="subtitles">Subtitle Translation – $3</option>
+                                <option value="certified">Certified Translation – $5</option>
+                                <option value="interpretation">Live Interpretation – $10</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label data-i18n="labelDescription" for="description">Please describe what you want:</label>
+                            <textarea id="description" name="description[]" rows="4" aria-describedby="description-error" required></textarea>
+                            <p class="field-error" id="description-error" data-i18n="errorDescription" hidden>Please describe this request.</p>
+                        </div>
+                    </fieldset>
                 </div>
+                <button type="button" class="button button--quiet" id="add-request" data-i18n="addRequest" hidden>Add another request</button>
             </div>
 
-            <p id="total-price">Your total price is: $0</p>
-            <button type="submit" id="submit-button">Submit</button>
+            <div class="order__summary panel">
+                <h2 data-i18n="summaryTitle">Your request</h2>
+                <ul id="order-lines">
+                    <li>Document Translation – $1</li>
+                </ul>
+                <p id="total-price" aria-live="polite">Your total price is: $1</p>
+                <div class="field">
+                    <label data-i18n="labelEmail" for="email">Your email:</label>
+                    <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-hint email-error" required>
+                    <p class="field__hint" id="email-hint" data-i18n="hintEmail">So I can reply to you.</p>
+                    <p class="field-error" id="email-error" data-i18n="errorEmail" hidden>Please enter a full email address, like name@example.com.</p>
+                </div>
+                <button type="submit" id="submit-button" class="button" data-i18n="submitButton">Submit</button>
+            </div>
         </form>
     </main>
-    <footer>
-        <p>© 2026 Azat Yeranosyan | Built with HTML &amp; CSS</p>
+    <!-- partial:footer -->
+    <footer class="site-footer" id="site-map">
+        <nav aria-label="All pages">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="chess.html">Chess</a></li>
+                <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
+                <li><a href="contactme.html">Contact</a></li>
+                <li><a href="riotproject.html">Riot Project</a></li>
+                <li><a href="translate.html" aria-current="page">Translation</a></li>
+                <li><a href="merch.html">Merch</a></li>
+                <li><a href="anonymous.html">Anonymous</a></li>
+                <li><a href="secret.html">Super Secret</a></li>
+            </ul>
+        </nav>
+        <ul class="site-footer__out">
+            <li><a href="https://github.com/Hisslyn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/azat-yeranosyan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+        <p>© 2026 Azat Yeranosyan. Designed and built with Claude Opus 5.6, in plain HTML, CSS and JavaScript.</p>
     </footer>
-    <audio id="bg-audio" muted playsinline preload="none">
-        <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
-    </audio>
-    <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">🔇</button>
-    <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
-    <button id="audio-next" type="button" aria-label="Next track">⏭</button>
+    <div class="player" data-muted="true">
+        <audio id="bg-audio" muted playsinline preload="none">
+            <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
+        </audio>
+        <button id="audio-next" type="button" aria-label="Next track">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3v10l7-5zM10 3v10h2.5V3z" fill="currentColor"/></svg>
+        </button>
+        <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
+        <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">
+            <span class="player__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="player__label" aria-hidden="true">Music</span>
+        </button>
+    </div>
     <script src="../js/audio.min.js" defer></script>
     <div class="drawer" id="promo-drawer">
         <div id="drawer-panel" class="drawer__panel">
@@ -80,5 +169,6 @@
         <button id="drawer-toggle" class="drawer__toggle" type="button" aria-expanded="false" aria-controls="drawer-panel" aria-label="Open promo panel">&gt;</button>
     </div>
     <script src="../js/drawer.min.js" defer></script>
+    <!-- /partial:footer -->
 </body>
 </html>

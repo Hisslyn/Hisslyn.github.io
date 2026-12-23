@@ -4,50 +4,188 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Merch | Azat Yeranosyan</title>
-    <meta name="description" content="Merchandise by Azat Yeranosyan.">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Drawings of possible Azat Yeranosyan merch. Nothing is for sale yet.">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
-    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
+    <meta property="og:title" content="Merch | Azat Yeranosyan">
+    <meta property="og:description" content="Drawings of possible Azat Yeranosyan merch. Nothing is for sale yet.">
+    <!-- partial:head -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#040906">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:site_name" content="Azat Yeranosyan">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://hisslyn.github.io/assets/images/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
     <link rel="preload" href="../../assets/fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/styles.min.css">
+    <script src="../js/site.min.js" defer></script>
+    <!-- /partial:head -->
+    <link rel="stylesheet" href="../css/components/merch.min.css">
 </head>
 <body>
+    <!-- partial:header -->
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <header class="dark-header">
-        <div class="logo-container">
-            <a href="index.html">
-                <img src="../../assets/images/logo.webp" alt="Azat Yeranosyan – home" class="logo" width="100" height="100">
-            </a>
-        </div>
-        <nav aria-label="Main navigation">
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="cv.html">CV</a></li>
-                <li><a href="merch.html" class="active">Merch</a></li>
-                <li><a href="riotproject.html">Riot Project</a></li>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="../../assets/images/logo.webp" alt="" width="40" height="40">
+            <span>Azat Yeranosyan</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <ul>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="contactme.html">Contact Me</a></li>
-                <li><a href="secret.html">Super Secret</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="chess.html">Chess</a></li>
                 <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
-                <li><a href="anonymous.html">Anonymous</a></li>
+                <li><a href="contactme.html">Contact</a></li>
             </ul>
         </nav>
+        <a class="menu-button" href="#site-map" data-menu-open>Menu <kbd>/</kbd></a>
     </header>
-    <main id="main-content">
-        <section id="merch" aria-labelledby="merch-heading">
-            <h1 id="merch-heading">My Merch</h1>
-            <p class="merch-coming-soon">Coming soon — stay tuned.</p>
+    <dialog id="menu" class="menu" aria-label="All pages">
+        <div class="menu__bar">
+            <label class="visually-hidden" for="menu-filter">Filter pages</label>
+            <input id="menu-filter" type="text" placeholder="Where to?" autocomplete="off" spellcheck="false">
+            <button type="button" class="menu__close" data-menu-close>Close</button>
+        </div>
+        <ul class="menu__list">
+            <li><a href="index.html"><strong>Home</strong><span>Start here</span></a></li>
+            <li><a href="projects.html"><strong>Projects</strong><span>Models, games and data</span></a></li>
+            <li><a href="cv.html"><strong>CV</strong><span>Work, study, languages</span></a></li>
+            <li><a href="chess.html"><strong>Chess</strong><span>Play against this website</span></a></li>
+            <li><a href="../../universe/transition.html?to=universe"><strong>Universe</strong><span>The same site, in orbit</span></a></li>
+            <li><a href="contactme.html"><strong>Contact</strong><span>Send me a message</span></a></li>
+            <li><a href="riotproject.html"><strong>Riot Project</strong><span>League, TFT and Valorant in Postgres</span></a></li>
+            <li><a href="translate.html"><strong>Translation</strong><span>English, Russian, Armenian</span></a></li>
+            <li><a href="merch.html" aria-current="page"><strong>Merch</strong><span>Not for sale yet</span></a></li>
+            <li><a href="anonymous.html"><strong>Anonymous</strong><span>Mostly redacted</span></a></li>
+            <li><a href="secret.html"><strong>Super Secret</strong><span>Bring the password</span></a></li>
+        </ul>
+        <p class="menu__empty" hidden>No page by that name.</p>
+    </dialog>
+    <!-- /partial:header -->
+    <main id="main-content" class="merch">
+        <svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
+            <symbol id="graduate" viewBox="8 0 184 200">
+                <path class="g-hood" d="M104 46C70 48 50 78 38 124L17 156l16 19 67 22 67-22 16-19-21-32C151 80 136 50 104 46z"/>
+                <path class="g-left" d="M57 82C48 98 43 112 38 124L17 156l16 19-7-19 19-30zM102 78 63 95 37 147l16 25 43 18 4 7v-11l-40-21-12-19 21-45 33-14z"/>
+                <path class="g-hollow" d="M102 87 69 101l-21 45 12 19 40 21 40-21 12-19-19-45z"/>
+                <path class="g-left" d="M70 112l7 38 14 20-18-15z"/>
+                <path class="g-right" d="M143 80c9 16 15 32 19 44l21 32-16 19 7-19-19-30zM102 78l37 17 24 52-16 25-43 18-4 7v-11l40-21 12-19-19-45-31-14zM130 112l-7 38-14 20 18-15z"/>
+                <g transform="rotate(-7 100 50)">
+                    <path class="g-cap-side" d="M58 50v24c12 9 26 13 43 13s31-4 43-13V50z"/>
+                    <path class="g-cap" d="M101 8 184 38 101 68 18 38z"/>
+                    <path class="g-cap-side" d="M18 38l83 30 83-30v5l-83 31-83-31z"/>
+                    <path class="g-cord" d="M101 37 36 45v27"/>
+                    <path class="g-tassel" d="M36 70c-5 6-7 13-6 21 5 2 8 2 12 0 1-8-1-15-6-21z"/>
+                    <ellipse class="g-tassel" cx="101" cy="37" rx="6" ry="3"/>
+                </g>
+            </symbol>
+            <symbol id="graduate-edge" viewBox="-12 -20 224 240">
+                <path d="M104 46C70 48 50 78 38 124L17 156l16 19 67 22 67-22 16-19-21-32C151 80 136 50 104 46z"/>
+                <g transform="rotate(-7 100 50)"><path d="M58 50v24c12 9 26 13 43 13s31-4 43-13V50zM101 8 184 38 101 74 18 43zM30 45h12v46H30z"/></g>
+            </symbol>
+        </svg>
+
+        <header class="page-head">
+            <h1>Merch, in theory</h1>
+            <p class="lede">Nothing here is for sale yet. There is no shop, no stock and no price, only drawings of what it could look like.</p>
+        </header>
+
+        <fieldset class="merch-colours">
+            <legend>Colour</legend>
+            <label><input type="radio" name="colour" value="phosphor" id="colour-phosphor" checked><span>Phosphor</span></label>
+            <label><input type="radio" name="colour" value="logo" id="colour-logo"><span>Original logo</span></label>
+            <label><input type="radio" name="colour" value="paper" id="colour-paper"><span>Paper</span></label>
+            <label><input type="radio" name="colour" value="apricot" id="colour-apricot"><span>Apricot</span></label>
+        </fieldset>
+
+        <div class="merch-table">
+            <figure class="merch-hoodie">
+                <svg viewBox="0 0 560 600" role="img" aria-label="Drawing of a hoodie with the hooded graduate printed on the chest">
+                    <path class="m-cloth" d="M196 118c-34 10-62 26-76 58C96 232 64 356 44 462l68 22c10-56 26-124 46-176l-4 236h252l-4-236c20 52 36 120 46 176l68-22c-20-106-52-230-76-286-14-32-42-48-76-58z"/>
+                    <path class="m-shade" d="M158 308l-4 228h14c-6-80-8-150-10-228zM402 308l4 228h-14c6-80 8-150 10-228z"/>
+                    <path class="m-rib" d="M44 462l68 22-7 38-68-22zM516 462l-68 22 7 38 68-22zM154 536h252v32c-84 10-168 10-252 0z"/>
+                    <path class="m-cloth" d="M196 122C180 66 222 26 280 26s100 40 84 96c-14 34-46 60-84 74-38-14-70-40-84-74z"/>
+                    <path class="m-inside" d="M280 52c-40 0-64 28-56 62 8 28 30 50 56 64 26-14 48-36 56-64 8-34-16-62-56-62z"/>
+                    <path class="m-seam" d="M196 122c14 34 46 60 84 74 38-14 70-40 84-74M158 308c0-30-4-54-10-74M402 308c0-30 4-54 10-74"/>
+                    <path class="m-string" d="M246 160c-4 22-4 40-2 62M314 160c4 22 4 40 2 62"/>
+                    <path class="m-shade" d="M198 418h164l28 62v56H170v-56z"/>
+                    <path class="m-seam" d="M198 418h164l28 62v56M170 536v-56l28-62"/>
+                    <use href="#graduate" x="203" y="226" width="154" height="167"/>
+                </svg>
+                <figcaption><strong>Hoodie.</strong> The logo already comes with one.</figcaption>
+            </figure>
+
+            <figure class="merch-mug">
+                <svg viewBox="0 0 360 300" role="img" aria-label="Drawing of a mug with the hooded graduate on the side">
+                    <path class="m-handle" d="M236 96c58-10 84 14 82 54s-34 68-88 62"/>
+                    <path class="m-cloth" d="M52 48h200v186c0 18-14 32-32 32H84c-18 0-32-14-32-32z"/>
+                    <path class="m-shade" d="M214 48h38v186c0 18-14 32-32 32h-24c12-6 18-16 18-32z"/>
+                    <ellipse class="m-rib" cx="152" cy="48" rx="100" ry="17"/>
+                    <ellipse class="m-inside" cx="152" cy="49" rx="90" ry="12"/>
+                    <use href="#graduate" x="84" y="84" width="136" height="148"/>
+                </svg>
+                <figcaption><strong>Mug.</strong> For staring at a training run.</figcaption>
+            </figure>
+
+            <figure class="merch-sticker">
+                <svg viewBox="0 0 300 300" role="img" aria-label="Drawing of a sticker cut to the shape of the hooded graduate">
+                    <g transform="rotate(8 150 150)">
+                        <use href="#graduate-edge" class="m-edge" x="24" y="14" width="252" height="270"/>
+                        <use href="#graduate" x="46.500" y="36.500" width="207" height="225"/>
+                    </g>
+                </svg>
+                <figcaption><strong>Sticker.</strong> Laptop not included.</figcaption>
+            </figure>
+        </div>
+
+        <section class="merch-ask" aria-labelledby="ask-heading">
+            <h2 id="ask-heading">Want one anyway?</h2>
+            <p class="lede">Tell me which one and in which colour. No promises.</p>
+            <a class="button" href="contactme.html">Ask me for one</a>
         </section>
     </main>
-    <footer>
-        <p>© 2026 Azat Yeranosyan | Built with HTML &amp; CSS</p>
+    <!-- partial:footer -->
+    <footer class="site-footer" id="site-map">
+        <nav aria-label="All pages">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="chess.html">Chess</a></li>
+                <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
+                <li><a href="contactme.html">Contact</a></li>
+                <li><a href="riotproject.html">Riot Project</a></li>
+                <li><a href="translate.html">Translation</a></li>
+                <li><a href="merch.html" aria-current="page">Merch</a></li>
+                <li><a href="anonymous.html">Anonymous</a></li>
+                <li><a href="secret.html">Super Secret</a></li>
+            </ul>
+        </nav>
+        <ul class="site-footer__out">
+            <li><a href="https://github.com/Hisslyn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/azat-yeranosyan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+        <p>© 2026 Azat Yeranosyan. Designed and built with Claude Opus 5.6, in plain HTML, CSS and JavaScript.</p>
     </footer>
-    <audio id="bg-audio" muted playsinline preload="none">
-        <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
-    </audio>
-    <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">🔇</button>
-    <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
-    <button id="audio-next" type="button" aria-label="Next track">⏭</button>
+    <div class="player" data-muted="true">
+        <audio id="bg-audio" muted playsinline preload="none">
+            <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
+        </audio>
+        <button id="audio-next" type="button" aria-label="Next track">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3v10l7-5zM10 3v10h2.5V3z" fill="currentColor"/></svg>
+        </button>
+        <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
+        <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">
+            <span class="player__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="player__label" aria-hidden="true">Music</span>
+        </button>
+    </div>
     <script src="../js/audio.min.js" defer></script>
     <div class="drawer" id="promo-drawer">
         <div id="drawer-panel" class="drawer__panel">
@@ -56,5 +194,6 @@
         <button id="drawer-toggle" class="drawer__toggle" type="button" aria-expanded="false" aria-controls="drawer-panel" aria-label="Open promo panel">&gt;</button>
     </div>
     <script src="../js/drawer.min.js" defer></script>
+    <!-- /partial:footer -->
 </body>
 </html>

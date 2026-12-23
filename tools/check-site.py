@@ -67,7 +67,9 @@ def main():
             path = urllib.parse.urlparse(url).path
             if not path:
                 continue
-            target = os.path.normpath(os.path.join(base, urllib.parse.unquote(path)))
+            # A leading slash means the site root, which is the repo root.
+            start = root if path.startswith("/") else base
+            target = os.path.normpath(os.path.join(start, urllib.parse.unquote(path).lstrip("/")))
             refs += 1
             if not os.path.exists(target):
                 broken.append((rel_page, raw))

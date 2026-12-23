@@ -1,9 +1,28 @@
 {
   "pageTitle": "Услуги перевода",
   "pageDescription": "Выберите услугу и опишите ваш запрос ниже.",
+  "requestLabel": "Запрос",
   "labelService": "Выберите услугу перевода:",
   "labelDescription": "Опишите, что вы хотите:",
+  "labelEmail": "Ваш адрес эл. почты:",
+  "hintEmail": "Чтобы я мог вам ответить.",
+  "addRequest": "Добавить ещё один запрос",
+  "removeRequest": "Удалить",
+  "summaryTitle": "Ваш запрос",
   "submitButton": "Отправить",
   "totalPrice": "Ваша общая цена: $",
-  "validationError": "Пожалуйста, опишите хотя бы один запрос."
+  "errorDescription": "Пожалуйста, опишите этот запрос.",
+  "errorEmail": "Пожалуйста, введите полный адрес, например name@example.com.",
+  "submittedTitle": "Запрос отправлен",
+  "submittedText": "Ваш запрос на перевод успешно отправлен.",
+  "submittedNext": "Мы скоро свяжемся с вами, чтобы обсудить детали.",
+  "submittedBack": "Вернуться к услугам перевода",
+  "services": {
+    "document": "Перевод документов",
+    "website": "Перевод сайтов",
+    "subtitles": "Перевод субтитров",
+    "certified": "Заверенный перевод",
+    "interpretation": "Устный перевод",
+    "other": "Другое"
+  }
 }

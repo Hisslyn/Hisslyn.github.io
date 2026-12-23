@@ -1,9 +1,28 @@
 {
   "pageTitle": "Translation Services",
   "pageDescription": "Select a service and describe your request below.",
+  "requestLabel": "Request",
   "labelService": "Choose a translation service:",
   "labelDescription": "Please describe what you want:",
+  "labelEmail": "Your email:",
+  "hintEmail": "So I can reply to you.",
+  "addRequest": "Add another request",
+  "removeRequest": "Remove",
+  "summaryTitle": "Your request",
   "submitButton": "Submit",
   "totalPrice": "Your total price is: $",
-  "validationError": "Please describe at least one request."
+  "errorDescription": "Please describe this request.",
+  "errorEmail": "Please enter a full email address, like name@example.com.",
+  "submittedTitle": "Request Submitted",
+  "submittedText": "Your translation request has been submitted successfully.",
+  "submittedNext": "We will contact you shortly to discuss the details.",
+  "submittedBack": "Back to Translation Services",
+  "services": {
+    "document": "Document Translation",
+    "website": "Website Translation",
+    "subtitles": "Subtitle Translation",
+    "certified": "Certified Translation",
+    "interpretation": "Live Interpretation",
+    "other": "Other"
+  }
 }

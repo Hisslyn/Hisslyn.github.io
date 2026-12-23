@@ -1,0 +1,43 @@
+<footer class="site-footer" id="site-map">
+    <nav aria-label="All pages">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="cv.html">CV</a></li>
+            <li><a href="chess.html">Chess</a></li>
+            <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
+            <li><a href="contactme.html">Contact</a></li>
+            <li><a href="riotproject.html">Riot Project</a></li>
+            <li><a href="translate.html">Translation</a></li>
+            <li><a href="merch.html">Merch</a></li>
+            <li><a href="anonymous.html">Anonymous</a></li>
+            <li><a href="secret.html">Super Secret</a></li>
+        </ul>
+    </nav>
+    <ul class="site-footer__out">
+        <li><a href="https://github.com/Hisslyn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/azat-yeranosyan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    </ul>
+    <p>© 2026 Azat Yeranosyan. Designed and built with Claude Opus 5.6, in plain HTML, CSS and JavaScript.</p>
+</footer>
+<div class="player" data-muted="true">
+    <audio id="bg-audio" muted playsinline preload="none">
+        <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
+    </audio>
+    <button id="audio-next" type="button" aria-label="Next track">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3v10l7-5zM10 3v10h2.5V3z" fill="currentColor"/></svg>
+    </button>
+    <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
+    <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">
+        <span class="player__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="player__label" aria-hidden="true">Music</span>
+    </button>
+</div>
+<script src="../js/audio.min.js" defer></script>
+<div class="drawer" id="promo-drawer">
+    <div id="drawer-panel" class="drawer__panel">
+        <a href="cv.html"><img data-src="../../assets/images/hire-me.webp" alt="Hire me" width="220" height="218"></a>
+    </div>
+    <button id="drawer-toggle" class="drawer__toggle" type="button" aria-expanded="false" aria-controls="drawer-panel" aria-label="Open promo panel">&gt;</button>
+</div>
+<script src="../js/drawer.min.js" defer></script>

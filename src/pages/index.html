@@ -5,57 +5,182 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Azat Yeranosyan</title>
     <meta name="description" content="Azat Yeranosyan – CS grad student, VP at MIOM, and builder of things.">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
-    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
+    <meta property="og:title" content="Azat Yeranosyan">
+    <meta property="og:description" content="Azat Yeranosyan – CS grad student, VP at MIOM, and builder of things.">
+    <!-- partial:head -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#040906">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:site_name" content="Azat Yeranosyan">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://hisslyn.github.io/assets/images/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
     <link rel="preload" href="../../assets/fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/styles.min.css">
+    <script src="../js/site.min.js" defer></script>
+    <!-- /partial:head -->
+    <link rel="stylesheet" href="../css/components/home.min.css">
+    <script src="../js/home.min.js" defer></script>
 </head>
 <body>
+    <!-- partial:header -->
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <header class="dark-header">
-        <div class="logo-container">
-            <a href="index.html">
-                <img src="../../assets/images/logo.webp" alt="Azat Yeranosyan – home" class="logo" width="100" height="100">
-            </a>
-        </div>
-        <nav aria-label="Main navigation">
-            <ul class="nav-links">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="cv.html">CV</a></li>
-                <li><a href="merch.html">Merch</a></li>
-                <li><a href="riotproject.html">Riot Project</a></li>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-current="page">
+            <img src="../../assets/images/logo.webp" alt="" width="40" height="40">
+            <span>Azat Yeranosyan</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <ul>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="contactme.html">Contact Me</a></li>
-                <li><a href="secret.html">Super Secret</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="chess.html">Chess</a></li>
                 <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
-                <li><a href="anonymous.html">Anonymous</a></li>
+                <li><a href="contactme.html">Contact</a></li>
             </ul>
         </nav>
+        <a class="menu-button" href="#site-map" data-menu-open>Menu <kbd>/</kbd></a>
     </header>
-    <main id="main-content">
-        <section id="welcome">
-            <h1>Hey. I'm Azat.</h1>
-            <p>CS grad student. VP at an ISP. Former soldier. I build software, run a company, and occasionally make bad chess moves. See my <a href="cv.html">CV</a> or <a href="projects.html">projects</a>.</p>
-            <nav class="nav-boxes" aria-label="Site sections">
-                <a href="cv.html" class="nav-box">CV</a>
-                <a href="projects.html" class="nav-box">Projects</a>
-                <a href="merch.html" class="nav-box">Merch</a>
-                <a href="riotproject.html" class="nav-box">Riot Project</a>
-                <a href="contactme.html" class="nav-box">Contact Me</a>
-                <a href="../../universe/transition.html?to=universe" class="nav-box">Universe</a>
-            </nav>
+    <dialog id="menu" class="menu" aria-label="All pages">
+        <div class="menu__bar">
+            <label class="visually-hidden" for="menu-filter">Filter pages</label>
+            <input id="menu-filter" type="text" placeholder="Where to?" autocomplete="off" spellcheck="false">
+            <button type="button" class="menu__close" data-menu-close>Close</button>
+        </div>
+        <ul class="menu__list">
+            <li><a href="index.html" aria-current="page"><strong>Home</strong><span>Start here</span></a></li>
+            <li><a href="projects.html"><strong>Projects</strong><span>Models, games and data</span></a></li>
+            <li><a href="cv.html"><strong>CV</strong><span>Work, study, languages</span></a></li>
+            <li><a href="chess.html"><strong>Chess</strong><span>Play against this website</span></a></li>
+            <li><a href="../../universe/transition.html?to=universe"><strong>Universe</strong><span>The same site, in orbit</span></a></li>
+            <li><a href="contactme.html"><strong>Contact</strong><span>Send me a message</span></a></li>
+            <li><a href="riotproject.html"><strong>Riot Project</strong><span>League, TFT and Valorant in Postgres</span></a></li>
+            <li><a href="translate.html"><strong>Translation</strong><span>English, Russian, Armenian</span></a></li>
+            <li><a href="merch.html"><strong>Merch</strong><span>Not for sale yet</span></a></li>
+            <li><a href="anonymous.html"><strong>Anonymous</strong><span>Mostly redacted</span></a></li>
+            <li><a href="secret.html"><strong>Super Secret</strong><span>Bring the password</span></a></li>
+        </ul>
+        <p class="menu__empty" hidden>No page by that name.</p>
+    </dialog>
+    <!-- /partial:header -->
+    <main id="main-content" class="home">
+        <canvas id="sculpture" class="sculpture" aria-hidden="true"></canvas>
+
+        <section class="chapter" data-shape="hood">
+            <img class="sculpture-fallback" src="../../assets/images/logo.webp" alt="" width="200" height="200">
+            <div class="chapter__text">
+                <h1><span>Hey.</span> <span>I’m Azat.</span></h1>
+                <p>CS grad student. VP at an ISP. Former soldier. I build software, run a company, and occasionally make bad chess moves.</p>
+                <div class="button-row">
+                    <a class="button" href="projects.html">See my projects</a>
+                    <a class="button button--quiet" href="cv.html">Read my CV</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter" data-shape="king" data-side="left">
+            <div class="chapter__text">
+                <h2>I taught a model when to attack.</h2>
+                <p>Before each round of a chess tournament it says whether to play aggressive, solid or passive. On tournaments it had never seen, it predicts a player’s performance to within 94 rating points on average. Elo alone is off by 145.</p>
+                <div class="button-row">
+                    <a class="button button--quiet" href="projects.html#chess">How it works</a>
+                    <a class="button button--quiet" href="chess.html">Play chess with this site</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter" data-shape="arena">
+            <div class="chapter__text">
+                <h2>Same seed, same fight. Every time.</h2>
+                <p>My auto-battler puts eight players in one lobby. The server and every browser run the same deterministic simulation, so a fight can be checked instead of trusted.</p>
+                <div class="button-row">
+                    <a class="button button--quiet" href="projects.html#autobattler">Run a fight</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter" data-shape="heart" data-side="left">
+            <div class="chapter__text">
+                <h2>Eight models read 920 hearts.</h2>
+                <p>With my team I compared eight classifiers on the UCI Heart Disease records. Each has a different idea of who is ill, and each misses different people.</p>
+                <div class="button-row">
+                    <a class="button button--quiet" href="projects.html#heart">See what they miss</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter" data-shape="relay">
+            <div class="chapter__text">
+                <h2>By day, I help run an internet provider.</h2>
+                <p>I have been Vice-President at MIOM LLC since September 2022. I work on the network, the services we sell on it, and the plans and budgets behind both.</p>
+                <div class="button-row">
+                    <a class="button button--quiet" href="cv.html">Read my CV</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter" data-shape="orbit" data-side="left">
+            <div class="chapter__text">
+                <h2>This site has a solar system.</h2>
+                <p>Every page is a world you can fly to. The sun is up to something.</p>
+                <div class="button-row">
+                    <a class="button button--quiet" href="../../universe/transition.html?to=universe">Enter the Universe</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter" data-shape="hood">
+            <div class="chapter__text">
+                <h2>Your move.</h2>
+                <p>If you have a job, a project or a chess tip for me, I would like to hear it.</p>
+                <div class="button-row">
+                    <a class="button" href="contactme.html">Send me a message</a>
+                </div>
+            </div>
         </section>
     </main>
-    <footer>
-        <p>© 2026 Azat Yeranosyan | Built with HTML &amp; CSS</p>
+    <!-- partial:footer -->
+    <footer class="site-footer" id="site-map">
+        <nav aria-label="All pages">
+            <ul>
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="chess.html">Chess</a></li>
+                <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
+                <li><a href="contactme.html">Contact</a></li>
+                <li><a href="riotproject.html">Riot Project</a></li>
+                <li><a href="translate.html">Translation</a></li>
+                <li><a href="merch.html">Merch</a></li>
+                <li><a href="anonymous.html">Anonymous</a></li>
+                <li><a href="secret.html">Super Secret</a></li>
+            </ul>
+        </nav>
+        <ul class="site-footer__out">
+            <li><a href="https://github.com/Hisslyn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/azat-yeranosyan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+        <p>© 2026 Azat Yeranosyan. Designed and built with Claude Opus 5.6, in plain HTML, CSS and JavaScript.</p>
     </footer>
-    <audio id="bg-audio" muted playsinline preload="none">
-        <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
-    </audio>
-    <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">🔇</button>
-    <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
-    <button id="audio-next" type="button" aria-label="Next track">⏭</button>
+    <div class="player" data-muted="true">
+        <audio id="bg-audio" muted playsinline preload="none">
+            <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
+        </audio>
+        <button id="audio-next" type="button" aria-label="Next track">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3v10l7-5zM10 3v10h2.5V3z" fill="currentColor"/></svg>
+        </button>
+        <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
+        <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">
+            <span class="player__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="player__label" aria-hidden="true">Music</span>
+        </button>
+    </div>
     <script src="../js/audio.min.js" defer></script>
     <div class="drawer" id="promo-drawer">
         <div id="drawer-panel" class="drawer__panel">
@@ -64,5 +189,6 @@
         <button id="drawer-toggle" class="drawer__toggle" type="button" aria-expanded="false" aria-controls="drawer-panel" aria-label="Open promo panel">&gt;</button>
     </div>
     <script src="../js/drawer.min.js" defer></script>
+    <!-- /partial:footer -->
 </body>
 </html>

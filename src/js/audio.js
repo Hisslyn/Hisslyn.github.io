@@ -5,8 +5,6 @@
   var volBtn = document.getElementById('audio-volume');
   if (!audio || !muteBtn) return;
 
-  var MUTED_ICON = '🔇';
-  var UNMUTED_ICON = '🔊';
   var AUDIO_BASE = '../../assets/audio/';
   var tracks = null;
   var VOLUME_STEPS = [0.1, 0.25, 0.5, 1.0];
@@ -96,7 +94,7 @@
     audio.muted = muted;
     muteBtn.setAttribute('aria-pressed', String(!muted));
     muteBtn.setAttribute('aria-label', muted ? 'Unmute background music' : 'Mute background music');
-    muteBtn.textContent = muted ? MUTED_ICON : UNMUTED_ICON;
+    muteBtn.parentNode.setAttribute('data-muted', String(muted)); // the CSS shows the other controls
   }
 
   function getVolume() {
