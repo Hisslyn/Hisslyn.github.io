@@ -233,7 +233,8 @@ const sunMat = new THREE.ShaderMaterial({
       gl_FragColor=vec4(col,1.0);
     }`
 });
-const sunCore = new THREE.Mesh(new THREE.SphereGeometry(2.8, 96, 96), sunMat);
+const SUN_R = 2.8;
+const sunCore = new THREE.Mesh(new THREE.SphereGeometry(SUN_R, 96, 96), sunMat);
 sunGrp.add(sunCore);
 
 const sunShell = new THREE.Mesh(
@@ -426,19 +427,31 @@ function applyCamera() {
 
 const ray = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
+const hitSphere = new THREE.Sphere(), hitPoint = new THREE.Vector3();
+
+// Distance along the pointer ray to a sphere mesh, or Infinity on a miss. Every pick target is a
+// sphere, so this one test replaces checking the ray against each of the mesh's triangles.
+function hitDistance(mesh, radius) {
+  hitSphere.center.setFromMatrixPosition(mesh.matrixWorld);
+  hitSphere.radius = radius * mesh.scale.x;
+  return ray.ray.intersectSphere(hitSphere, hitPoint) ? hitPoint.distanceTo(ray.ray.origin) : Infinity;
+}
 
 function pickSun(cx, cy) {
   ndc.x = (cx / innerWidth) * 2 - 1; ndc.y = -(cy / innerHeight) * 2 + 1;
   ray.setFromCamera(ndc, camera);
-  const hits = ray.intersectObject(sunCore);
-  return hits.length > 0;
+  return hitDistance(sunCore, SUN_R) < Infinity;
 }
 
 function pick(cx, cy) {
   ndc.x = (cx / innerWidth) * 2 - 1; ndc.y = -(cy / innerHeight) * 2 + 1;
   ray.setFromCamera(ndc, camera);
-  const hits = ray.intersectObjects(planets.map(p => p.mesh));
-  return hits.length ? hits[0].object.userData.index : -1;
+  let best = Infinity, idx = -1;
+  planets.forEach((p, i) => {
+    const d = hitDistance(p.mesh, p.r);
+    if (d < best) { best = d; idx = i; }
+  });
+  return idx;
 }
 
 let hover = -1, warp = false, warpTo = null, warpSun = false;
@@ -508,11 +521,10 @@ function updateLabels() {
     const facing = toP.dot(camDir) > 0;
     if (behind || !facing) { p.lab.style.opacity = 0; return; }
     if (!warp || p === warpTo) p.lab.style.opacity = (hover === i ? 1 : 0.82);
-    p.lab.style.left = ((v.x * 0.5 + 0.5) * innerWidth) + 'px';
-    p.lab.style.top = ((-v.y * 0.5 + 0.5) * innerHeight) + 'px';
+    const lx = (v.x * 0.5 + 0.5) * innerWidth, ly = (-v.y * 0.5 + 0.5) * innerHeight;
     p.lab.classList.toggle('hot', hover === i);
     const sErr = hover === i ? 1.12 : 1;
-    p.lab.style.transform = `translate(-50%,-50%) scale(${sErr})`;
+    p.lab.style.transform = `translate(${lx}px,${ly}px) translate(-50%,-50%) scale(${sErr})`;
   });
 }
 

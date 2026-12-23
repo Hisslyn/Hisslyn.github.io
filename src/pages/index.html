@@ -7,6 +7,8 @@
     <meta name="description" content="Azat Yeranosyan – CS grad student, VP at MIOM, and builder of things.">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/styles.min.css">
 </head>
 <body>
@@ -48,7 +50,7 @@
     <footer>
         <p>© 2026 Azat Yeranosyan | Built with HTML &amp; CSS</p>
     </footer>
-    <audio id="bg-audio" muted playsinline preload="auto">
+    <audio id="bg-audio" muted playsinline preload="none">
         <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
     </audio>
     <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">🔇</button>
@@ -57,7 +59,7 @@
     <script src="../js/audio.min.js" defer></script>
     <div class="drawer" id="promo-drawer">
         <div id="drawer-panel" class="drawer__panel">
-            <a href="cv.html"><img src="../../assets/images/Hire_me.gif" alt="Hire me" width="220" height="218" loading="lazy"></a>
+            <a href="cv.html"><img data-src="../../assets/images/hire-me.webp" alt="Hire me" width="220" height="218"></a>
         </div>
         <button id="drawer-toggle" class="drawer__toggle" type="button" aria-expanded="false" aria-controls="drawer-panel" aria-label="Open promo panel">&gt;</button>
     </div>

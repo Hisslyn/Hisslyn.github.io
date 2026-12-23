@@ -692,6 +692,7 @@ main li {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 220 / 218; /* holds the panel's height until the image is loaded */
 }
 
 @media (max-width: 768px) {

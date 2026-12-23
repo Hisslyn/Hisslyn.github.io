@@ -71,7 +71,7 @@ h1 span {
 
 .labels { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
 .plabel {
-  position: absolute; transform: translate(-50%, -50%);
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
   font-family: 'Space Mono', monospace; text-align: center;
   transition: opacity 0.3s; will-change: transform, opacity;
 }

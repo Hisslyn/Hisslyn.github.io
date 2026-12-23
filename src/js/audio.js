@@ -17,6 +17,12 @@
   var targetVolume = getVolume();
   var fadeRaf = null;
 
+  // Muted playback is inaudible, so nothing is downloaded for it. Instead we remember when it
+  // would have started, and the first unmute joins the playlist where it would have got to.
+  var silentSince = null; // performance.now() when silent playback began; null once really playing
+  var joinAt = null;      // seconds still to skip once the track's length is known
+  var lengths = [];       // track lengths learned while skipping
+
   function cancelFade() {
     if (fadeRaf !== null) {
       cancelAnimationFrame(fadeRaf);
@@ -68,12 +74,16 @@
     fadeRaf = requestAnimationFrame(step);
   }
 
-  function startPlay() {
-    audio.volume = 0;
+  function play() {
     try {
       var p = audio.play();
       if (p && p.catch) p.catch(function () {});
     } catch (e) {}
+  }
+
+  function startPlay() {
+    audio.volume = 0;
+    play();
     if (!audio.muted) fadeIn();
     else audio.volume = targetVolume;
   }
@@ -141,11 +151,61 @@
     audio.load();
   }
 
+  function begin() {
+    applyMuteState(isMuted());
+    if (audio.muted) {
+      // Not loadTrack(): calling load() makes browsers fetch metadata despite preload="none".
+      if (tracks) setIndex(getIndex());
+      silentSince = performance.now();
+      return;
+    }
+    loadTrack(getIndex());
+    startPlay();
+  }
+
+  function fadeInOncePlaying() {
+    audio.removeEventListener('playing', fadeInOncePlaying);
+    fadeIn();
+  }
+
+  function joinSilentPlayback() {
+    joinAt = (performance.now() - silentSince) / 1000;
+    silentSince = null;
+    audio.addEventListener('playing', fadeInOncePlaying);
+    loadTrack(getIndex());
+    play();
+  }
+
+  audio.addEventListener('loadedmetadata', function () {
+    if (joinAt === null) return;
+    var from = getIndex();
+    var idx = from;
+    lengths[idx] = audio.duration;
+    while (tracks && joinAt >= lengths[idx]) {
+      joinAt -= lengths[idx];
+      idx = (idx + 1) % tracks.length;
+    }
+    if (idx !== from) {
+      loadTrack(idx);
+      play();
+      return;
+    }
+    audio.currentTime = joinAt;
+    joinAt = null;
+  });
+
   function nextTrack() {
     if (!tracks || !tracks.length) return;
     var next = (getIndex() + 1) % tracks.length;
+    if (silentSince !== null) {
+      setIndex(next);
+      silentSince = performance.now();
+      return;
+    }
+    audio.removeEventListener('playing', fadeInOncePlaying); // it would cancel the fade-out
     cancelFade();
     fadeOut(function () {
+      joinAt = null;
       loadTrack(next);
       startPlay();
     });
@@ -174,11 +234,12 @@
     applyMuteState(nowMuted);
     if (!nowMuted) {
       audio.volume = 0;
-      try {
-        var p = audio.play();
-        if (p && p.catch) p.catch(function () {});
-      } catch (e) {}
-      fadeIn();
+      if (silentSince !== null) {
+        joinSilentPlayback();
+      } else {
+        play();
+        fadeIn();
+      }
     } else {
       cancelFade();
     }
@@ -192,16 +253,10 @@
     .then(function (r) { return r.json(); })
     .then(function (data) {
       tracks = Array.isArray(data) && data.length ? data : null;
-      if (tracks) {
-        var idx = getIndex();
-        loadTrack(idx);
-      }
-      applyMuteState(isMuted());
-      startPlay();
+      begin();
     })
     .catch(function () {
       tracks = null;
-      applyMuteState(isMuted());
-      startPlay();
+      begin();
     });
 }());
