@@ -1,109 +1,440 @@
+/* The Universe keeps its own palette: ink blue space, pale text, and the
+   site's apricot for whatever is in focus. Not built or minified. */
+
+@font-face {
+  font-family: 'Roboto';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../assets/fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2) format('woff2');
+}
+
+@view-transition {
+  navigation: auto;
+}
+
 :root {
   --bg: #050814;
   --ink: #eaf0ff;
-  --muted: #7e88b8;
-  --c1: #4ad6ff;
-  --c2: #a78bff;
-  --c3: #5cc8ff;
-  --line: rgba(120, 160, 255, 0.18);
+  --muted: #a9b5da;
+  --line: rgba(150, 175, 255, 0.28);
+  --apricot: #ffb067;
+  --edge: clamp(1rem, 3vw, 2.5rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { height: 100%; overflow: hidden; background: var(--bg); }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+}
+
 body {
-  font-family: 'Syne', sans-serif; color: var(--ink);
-  cursor: none; user-select: none;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: var(--ink);
+  font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-#scene { position: fixed; inset: 0; z-index: 0; touch-action: none; }
+/* The far-off sun the portal ends on, held here until the scene draws its own. */
+@media (scripting: enabled) {
+  html:not(.plain) body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, #fff6e6 0, #ffd9a6 5px, rgba(255, 176, 103, 0.5) 11px, rgba(255, 150, 90, 0.16) 34px, rgba(120, 110, 220, 0.07) 110px, transparent 240px);
+  }
+}
 
-.atmos {
-  position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(3,5,18,0.74) 100%);
+a {
+  color: inherit;
 }
-.grain {
-  position: fixed; inset: -50%; z-index: 2; pointer-events: none;
-  opacity: 0.04; mix-blend-mode: screen;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 0.6s steps(2) infinite;
-}
-@keyframes grain { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-3%,2%)} }
 
-.hud {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 3;
-  display: flex; flex-direction: column; align-items: center;
-  padding-top: 3.4vh; pointer-events: none;
-  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.7,0,0.2,1), filter 0.9s ease;
+:focus-visible {
+  outline: 2px solid var(--apricot);
+  outline-offset: 3px;
 }
-.hud.zooming { opacity: 0; transform: scale(1.6); filter: blur(10px); }
-.eyebrow {
-  font-family: 'Space Mono', monospace; font-size: 0.7rem;
-  letter-spacing: 0.5em; text-transform: uppercase; color: var(--c1);
-  padding-left: 0.5em; opacity: 0; transform: translateY(-12px);
-  animation: rise 1s 0.2s forwards;
+
+/* ---------- without the scene: a plain list of pages ---------- */
+
+.home {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: max(var(--edge), env(safe-area-inset-top)) var(--edge) 0;
+  padding: 0 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(5, 8, 20, 0.82);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: pre;
 }
+
+.home:hover {
+  border-color: var(--ink);
+}
+
+.panel {
+  position: relative;
+  max-width: 40rem;
+  padding: 2rem var(--edge) 3rem;
+  animation: appear 700ms 250ms both;
+}
+
 h1 {
-  margin-top: 0.6rem; font-size: clamp(2.6rem, 8vw, 6rem);
-  font-weight: 800; line-height: 0.85; letter-spacing: -0.04em; text-align: center;
-  background: linear-gradient(110deg, var(--ink) 25%, var(--c3) 55%, var(--c2) 85%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
 }
-h1 span {
-  display: inline-block; opacity: 0; transform: translateY(40px) rotateX(-80deg);
-  animation: drop 0.9s cubic-bezier(0.2,0.9,0.2,1) forwards;
-}
-@keyframes drop { to { opacity: 1; transform: none; } }
-@keyframes rise { to { opacity: 1; transform: none; } }
 
-.tagline {
-  margin-top: 1.1rem; max-width: 30ch; text-align: center;
-  font-family: 'Space Mono', monospace; font-size: clamp(0.72rem, 1.4vw, 0.86rem);
-  line-height: 1.5; letter-spacing: 0.04em; color: var(--muted);
-  opacity: 0; animation: rise 1s 1.1s forwards;
+.panel p {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  text-wrap: balance;
 }
-.tagline b { color: var(--ink); font-weight: 400; }
+
+#worlds {
+  margin-top: 1.5rem;
+  list-style: none;
+}
+
+#worlds a {
+  display: block;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+
+#worlds strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+#worlds span {
+  color: var(--muted);
+}
+
+#worlds em { /* about the planet, so only worth saying when there is one */
+  display: none;
+}
+
+.live #worlds em {
+  display: inline;
+}
+
+.live #worlds li {
+  justify-self: start;
+}
+
+#worlds a:hover strong,
+#worlds a:focus-visible strong {
+  color: var(--apricot);
+}
+
+#scene,
+#labels,
+#reticle,
+#veil {
+  display: none;
+}
+
+/* ---------- with the scene ---------- */
+
+.live body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.live #scene {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ready #scene {
+  opacity: 1;
+  transition: opacity 350ms;
+}
+
+html.ready body::before {
+  display: none;
+}
+
+.live #scene.over {
+  cursor: pointer;
+}
+
+.live #scene.dragging {
+  cursor: grabbing;
+}
+
+.live .home {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.live .panel {
+  position: fixed;
+  z-index: 2;
+  left: 0;
+  bottom: 0;
+  max-width: none;
+  padding: 0 var(--edge) max(var(--edge), env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse 100% 100% at 0 100%, rgba(5, 8, 20, 0.8), rgba(5, 8, 20, 0.55) 60%, transparent); /* text stays readable when a planet drifts behind it */
+  pointer-events: none;
+  transition: opacity 260ms;
+}
+
+.live .panel p {
+  max-width: 24rem;
+  text-shadow: 0 0 12px var(--bg), 0 0 4px var(--bg);
+}
+
+.live #worlds {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 0 1.6rem;
+  margin: 0.75rem 0 -0.5rem;
+}
+
+.live #worlds a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  pointer-events: auto;
+}
+
+.live #worlds strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-shadow: 0 0 8px var(--bg), 0 0 3px var(--bg);
+}
+
+.live #worlds a.on strong {
+  color: var(--apricot);
+  text-decoration-color: currentColor;
+}
+
+/* Shown on the planet itself instead; still read out with the link. */
+.live #worlds span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.live #labels {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(17rem, 80vw);
+  text-align: center;
+  line-height: 1.25;
+  opacity: 0;
+  text-shadow: 0 0 10px var(--bg), 0 0 4px var(--bg), 0 1px 2px var(--bg);
+  transition: opacity 220ms;
+  will-change: transform;
+}
+
+.tag b {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.tag span {
+  display: none;
+  margin-top: 0.3rem;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.tag.on b {
+  color: var(--apricot);
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.tag.on span {
+  display: block;
+  text-wrap: balance;
+}
+
+.live #reticle {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: block;
+  border: 1.5px solid var(--apricot);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms;
+}
+
+.live #sun {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
 
 .hint {
-  position: fixed; bottom: 1.6rem; left: 50%; transform: translateX(-50%);
-  z-index: 3; font-family: 'Space Mono', monospace; font-size: 0.62rem;
-  letter-spacing: 0.3em; color: var(--muted); text-transform: uppercase;
-  opacity: 0; animation: rise 1s 1.6s forwards; pointer-events: none; text-align: center;
+  position: fixed;
+  z-index: 2;
+  right: var(--edge);
+  bottom: calc(var(--edge) + 0.6rem);
+  color: var(--muted);
+  font-size: 0.875rem;
+  pointer-events: none;
+  text-shadow: 0 0 8px var(--bg);
+  transition: opacity 600ms;
+  animation: appear 900ms 2200ms both;
 }
 
-.labels { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
-.plabel {
-  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
-  font-family: 'Space Mono', monospace; text-align: center;
-  transition: opacity 0.3s; will-change: transform, opacity;
+.hint.done,
+.aiming .hint {
+  opacity: 0;
+  animation: none;
 }
-.plabel .nm {
-  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
-  letter-spacing: 0.02em; color: var(--ink); text-shadow: 0 0 18px rgba(0,0,0,0.9);
-}
-.plabel .sub {
-  font-size: 0.56rem; letter-spacing: 0.26em; text-transform: uppercase;
-  color: var(--c1); margin-top: 0.15rem;
-}
-.plabel.hot .nm { color: var(--c2); }
 
-.cursor, .cursor-ring { position: fixed; z-index: 50; pointer-events: none; border-radius: 50%; top: 0; left: 0; }
-.cursor { width: 7px; height: 7px; background: var(--c1); transform: translate(-50%,-50%); }
-.cursor-ring {
-  width: 32px; height: 32px; border: 1px solid rgba(74,214,255,0.5);
-  transform: translate(-50%,-50%); transition: width 0.22s, height 0.22s, border-color 0.22s, background 0.22s;
+.live #veil {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  display: block;
+  background: #040906; /* the page we are about to land on */
+  opacity: 0;
+  pointer-events: none;
 }
-.cursor-ring.hot { width: 58px; height: 58px; border-color: var(--c2); background: rgba(167,139,255,0.10); }
-.cursor-ring.drag { width: 22px; height: 22px; border-color: var(--c3); }
 
-.home-link {
-  position: fixed; top: 1.4rem; left: 1.6rem; z-index: 10;
-  font-family: 'Space Mono', monospace; font-size: 0.68rem;
-  letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none;
-  color: var(--muted); border: 1px solid var(--line); border-radius: 4px;
-  padding: 0.45rem 0.9rem;
-  transition: color 0.2s, border-color 0.2s;
+.leaving .panel,
+.leaving .home,
+.leaving .hint,
+.leaving #reticle {
+  opacity: 0 !important;
+  transition: opacity 260ms;
+  animation: none;
 }
-.home-link:hover, .home-link:focus-visible { color: var(--c1); border-color: var(--c1); outline: none; }
 
-@media (max-width: 560px){
-  body { cursor: auto; } .cursor, .cursor-ring { display: none; }
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- portrait and small screens ---------- */
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .hint {
+    top: calc(max(var(--edge), env(safe-area-inset-top)) + 0.75rem);
+    bottom: auto;
+    max-width: calc(100vw - 9.5rem);
+    text-align: right;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .live .panel {
+    right: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .live #worlds {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .live #worlds a {
+    min-height: 44px;
+  }
+
+  .live #worlds strong {
+    font-size: 0.875rem;
+  }
+
+  .live .panel p {
+    margin-top: 0.4rem;
+    font-size: 1rem;
+  }
+}
+
+/* a phone on its side: the text takes a column and the planets take the rest */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .live h1 {
+    font-size: 2.5rem;
+  }
+
+  .live .panel {
+    max-width: 17.5rem;
+  }
+
+  .live .panel p {
+    font-size: 0.9375rem;
+  }
+
+  .live #worlds {
+    grid-template-columns: repeat(2, max-content);
+    gap: 0 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

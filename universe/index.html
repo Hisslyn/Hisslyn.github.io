@@ -2,35 +2,51 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Universe | Azat Yeranosyan</title>
+<meta name="description" content="The same site as a solar system. Every planet is a page: pick one and land on it.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cdnjs.cloudflare.com 'sha256-ykMXiZRV+8U7YfzZzwFd/KSGIUVDFL1NVm6Je961K14='; connect-src 'self'">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#050814">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-ykMXiZRV+8U7YfzZzwFd/KSGIUVDFL1NVm6Je961K14='; connect-src 'self'">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" as="script" crossorigin="anonymous" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==">
+<link rel="preload" href="../assets/fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./nexus.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="./worlds.js" defer></script>
+<script src="./nexus.js" defer></script>
 </head>
 <body>
-  <canvas id="scene"></canvas>
-  <div class="atmos"></div>
-  <div class="grain"></div>
+<a class="home" href="./transition.html?to=home"><span aria-hidden="true">← </span>Home</a>
 
-  <div class="hud" id="hud">
-    <div class="eyebrow">Enter the system</div>
-    <h1 id="title"></h1>
-    <p class="tagline">Everything I make orbits one idea. <b>Pick a world and land on it.</b></p>
+<main>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="reticle" aria-hidden="true"></div>
+
+  <div class="panel" id="panel">
+    <h1>Universe</h1>
+    <p>The same site, in orbit. Pick a world and land on it.</p>
+    <!-- The one list of worlds: nexus.js reads names, lines and links from here. -->
+    <nav aria-label="Worlds">
+      <ul id="worlds">
+        <li><a data-world="projects" href="../src/pages/projects.html"><strong>Projects</strong> <span>Models, games and data.<em> Each stripe is a year of Yerevan’s temperature, 1950 to 2025.</em></span></a></li>
+        <li><a data-world="cv" href="../src/pages/cv.html"><strong>CV</strong> <span>Work, study, languages.<em> One ring for each year since 2015.</em></span></a></li>
+        <li><a data-world="chess" href="../src/pages/chess.html"><strong>Chess</strong> <span>Play against this website.</span></a></li>
+        <li><a data-world="contact" href="../src/pages/contactme.html"><strong>Contact</strong> <span>Send me a message.</span></a></li>
+        <li><a data-world="riot" href="../src/pages/riotproject.html"><strong>Riot Project</strong> <span>League, TFT and Valorant in Postgres.</span></a></li>
+        <li><a data-world="translation" href="../src/pages/translate.html"><strong>Translation</strong> <span>English, Russian, Armenian.</span></a></li>
+        <li><a data-world="merch" href="../src/pages/merch.html"><strong>Merch</strong> <span>Not for sale yet.</span></a></li>
+        <li><a data-world="anonymous" href="../src/pages/anonymous.html"><strong>Anonymous</strong> <span>Mostly redacted.</span></a></li>
+      </ul>
+    </nav>
   </div>
-  <div class="labels" id="labels"></div>
-  <div class="hint">Drag to orbit &nbsp;·&nbsp; scroll to zoom &nbsp;·&nbsp; click a world to enter</div>
 
-  <a href="./transition.html?to=home" class="home-link" aria-label="Return to home page">← Home</a>
-
-  <div class="cursor"></div>
-  <div class="cursor-ring"></div>
+  <a id="sun" href="../src/pages/secret.html" aria-label="The sun" hidden></a>
+  <p class="hint" id="hint" hidden></p>
+</main>
+<div id="veil" aria-hidden="true"></div>
 
 <script>localStorage.setItem('bgAudioMuted','true');</script>
-<script src="./nexus.js"></script>
 </body>
 </html>
