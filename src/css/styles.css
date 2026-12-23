@@ -676,65 +676,6 @@ textarea:focus-visible {
   to { transform: scaleY(1); }
 }
 
-/* ---------- promo drawer, bottom left ---------- */
-
-.drawer {
-  --drawer-w: clamp(150px, 30vw, 220px);
-  position: fixed;
-  left: 0;
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  z-index: 40;
-  display: flex;
-  align-items: flex-end;
-  transform: translateX(calc(-1 * var(--drawer-w)));
-  transition: transform 320ms var(--ease);
-}
-
-.drawer[data-open='true'] {
-  transform: none;
-}
-
-.drawer:not([data-open='true']) .drawer__panel {
-  visibility: hidden; /* keeps the hidden link out of the tab order */
-}
-
-.drawer--no-transition {
-  transition: none;
-}
-
-.drawer__panel {
-  width: var(--drawer-w);
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-left: 0;
-  border-radius: 0 var(--radius) 0 0;
-  background: var(--tube);
-}
-
-.drawer__panel img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 220 / 218;
-}
-
-.drawer__toggle {
-  width: 30px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid var(--line-strong);
-  border-left: 0;
-  border-radius: 0 12px 12px 0;
-  background: rgba(4, 9, 6, 0.88);
-  color: var(--text-dim);
-  font: 500 1rem var(--font-mono);
-  cursor: pointer;
-}
-
-.drawer__toggle:hover {
-  color: var(--phosphor);
-}
-
 /* ---------- motion ---------- */
 
 @view-transition {
@@ -802,7 +743,6 @@ textarea:focus-visible {
   .site-header,
   .site-footer,
   .player,
-  .drawer,
   .menu {
     display: none !important;
   }

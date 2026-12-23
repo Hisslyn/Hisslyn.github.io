@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess | Azat Yeranosyan</title>
+    <meta name="description" content="Play chess against Azat Yeranosyan's website. Three strengths, and the easiest one makes bad moves on purpose.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+    <meta property="og:title" content="Beat my website at chess">
+    <meta property="og:description" content="Three strengths, and the easiest one makes bad moves on purpose.">
+    <!-- partial:head -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#040906">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:site_name" content="Azat Yeranosyan">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://hisslyn.github.io/assets/images/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+    <link rel="preload" href="../../assets/fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/styles.min.css">
+    <script src="../js/site.min.js" defer></script>
+    <!-- /partial:head -->
+    <link rel="stylesheet" href="../css/components/chess.min.css">
+    <script src="../js/chess-engine.min.js" defer></script>
+    <script src="../js/chess.min.js" defer></script>
+</head>
+<body>
+    <!-- partial:header -->
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="../../assets/images/logo.webp" alt="" width="40" height="40">
+            <span>Azat Yeranosyan</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <ul>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="chess.html" aria-current="page">Chess</a></li>
+                <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
+                <li><a href="contactme.html">Contact</a></li>
+            </ul>
+        </nav>
+        <a class="menu-button" href="#site-map" data-menu-open>Menu <kbd>/</kbd></a>
+    </header>
+    <dialog id="menu" class="menu" aria-label="All pages">
+        <div class="menu__bar">
+            <label class="visually-hidden" for="menu-filter">Filter pages</label>
+            <input id="menu-filter" type="text" placeholder="Where to?" autocomplete="off" spellcheck="false">
+            <button type="button" class="menu__close" data-menu-close>Close</button>
+        </div>
+        <ul class="menu__list">
+            <li><a href="index.html"><strong>Home</strong><span>Start here</span></a></li>
+            <li><a href="projects.html"><strong>Projects</strong><span>Models, games and data</span></a></li>
+            <li><a href="cv.html"><strong>CV</strong><span>Work, study, languages</span></a></li>
+            <li><a href="chess.html" aria-current="page"><strong>Chess</strong><span>Play against this website</span></a></li>
+            <li><a href="../../universe/transition.html?to=universe"><strong>Universe</strong><span>The same site, in orbit</span></a></li>
+            <li><a href="contactme.html"><strong>Contact</strong><span>Send me a message</span></a></li>
+            <li><a href="riotproject.html"><strong>Riot Project</strong><span>League, TFT and Valorant in Postgres</span></a></li>
+            <li><a href="translate.html"><strong>Translation</strong><span>English, Russian, Armenian</span></a></li>
+            <li><a href="merch.html"><strong>Merch</strong><span>Not for sale yet</span></a></li>
+            <li><a href="anonymous.html"><strong>Anonymous</strong><span>Mostly redacted</span></a></li>
+            <li><a href="secret.html"><strong>Super Secret</strong><span>Bring the password</span></a></li>
+        </ul>
+        <p class="menu__empty" hidden>No page by that name.</p>
+    </dialog>
+    <!-- /partial:header -->
+    <main id="main-content">
+        <div class="chess">
+            <div class="chess__head">
+                <h1>Beat my website</h1>
+                <p class="lede">I occasionally make bad chess moves. My website can make them on purpose.</p>
+            </div>
+
+            <div class="chess__table" id="table">
+                <div class="player-bar" id="bar-top"></div>
+                <div class="board-frame">
+                    <div class="board" id="board" role="grid" aria-label="Chessboard" aria-describedby="board-help"></div>
+                    <div class="pieces" id="pieces" aria-hidden="true"></div>
+                </div>
+                <div class="player-bar" id="bar-bottom"></div>
+                <p id="board-help" class="visually-hidden">Move around the board with the arrow keys. Press Enter to pick up a piece, then Enter on another square to place it. Escape puts it back.</p>
+                <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+            </div>
+
+            <div class="chess__panel">
+                <div class="verdict">
+                    <p class="verdict__status" id="status"></p>
+                    <div class="verdict__actions">
+                        <button type="button" class="button button--quiet" id="undo" disabled>Undo</button>
+                        <button type="button" class="button button--quiet" id="flip">Flip board</button>
+                    </div>
+                    <p class="verdict__detail muted" id="detail"></p>
+                    <noscript><p>The board needs JavaScript, which is switched off in this browser.</p></noscript>
+                </div>
+                <div class="new-game" role="group" aria-labelledby="new-game-label">
+                    <span id="new-game-label">New game as</span>
+                    <button type="button" class="button button--quiet" data-new="0" aria-label="New game as white"><img src="../../assets/pieces/wk.svg" alt="" width="30" height="30">White</button>
+                    <button type="button" class="button button--quiet" data-new="1" aria-label="New game as black"><img src="../../assets/pieces/bk.svg" alt="" width="30" height="30">Black</button>
+                </div>
+                <fieldset class="strength" aria-describedby="strength-note">
+                    <legend>Strength</legend>
+                    <div class="strength__options">
+                        <label><input type="radio" name="level" value="0" checked><span>Occasionally bad</span></label>
+                        <label><input type="radio" name="level" value="1"><span>Steady</span></label>
+                        <label><input type="radio" name="level" value="2"><span>Full effort</span></label>
+                    </div>
+                    <p id="strength-note" class="muted">Looks one move ahead. Now and then it plays a bad move on purpose.</p>
+                </fieldset>
+                <div class="moves" id="moves" role="region" aria-label="Moves so far" tabindex="0">
+                    <ol id="move-list"></ol>
+                </div>
+                <p class="chess__note muted">The game runs in this tab and is saved only in your browser. My <a href="https://github.com/Hisslyn/chess_predictor" target="_blank" rel="noopener noreferrer">chess project</a> is a separate thing: it recommends playing a tournament round aggressive, solid or passive.</p>
+            </div>
+        </div>
+
+        <dialog id="promotion" class="promotion" aria-label="Promote the pawn to">
+            <button type="button" data-piece="q" aria-label="Queen"><img alt="" width="64" height="64"></button>
+            <button type="button" data-piece="r" aria-label="Rook"><img alt="" width="64" height="64"></button>
+            <button type="button" data-piece="b" aria-label="Bishop"><img alt="" width="64" height="64"></button>
+            <button type="button" data-piece="n" aria-label="Knight"><img alt="" width="64" height="64"></button>
+        </dialog>
+    </main>
+    <!-- partial:footer -->
+    <footer class="site-footer" id="site-map">
+        <nav aria-label="All pages">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="chess.html" aria-current="page">Chess</a></li>
+                <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
+                <li><a href="contactme.html">Contact</a></li>
+                <li><a href="riotproject.html">Riot Project</a></li>
+                <li><a href="translate.html">Translation</a></li>
+                <li><a href="merch.html">Merch</a></li>
+                <li><a href="anonymous.html">Anonymous</a></li>
+                <li><a href="secret.html">Super Secret</a></li>
+            </ul>
+        </nav>
+        <ul class="site-footer__out">
+            <li><a href="https://github.com/Hisslyn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/azat-yeranosyan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+        <p>© 2026 Azat Yeranosyan. Designed and built with Claude Opus 5.6, in plain HTML, CSS and JavaScript.</p>
+    </footer>
+    <div class="player" data-muted="true">
+        <audio id="bg-audio" muted playsinline preload="none">
+            <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
+        </audio>
+        <button id="audio-next" type="button" aria-label="Next track">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3v10l7-5zM10 3v10h2.5V3z" fill="currentColor"/></svg>
+        </button>
+        <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
+        <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">
+            <span class="player__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="player__label" aria-hidden="true">Music</span>
+        </button>
+    </div>
+    <script src="../js/audio.min.js" defer></script>
+    <!-- /partial:footer -->
+</body>
+</html>
