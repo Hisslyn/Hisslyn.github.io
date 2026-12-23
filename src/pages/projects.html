@@ -4,82 +4,303 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Azat Yeranosyan</title>
-    <meta name="description" content="Projects by Azat Yeranosyan.">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Six projects by Azat Yeranosyan, shown through their own data: Yerevan climate, a deterministic autobattler, chess and heart disease models, Claude agents and a Riot API pipeline.">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
-    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
+    <meta property="og:title" content="Projects | Azat Yeranosyan">
+    <meta property="og:description" content="Six projects by Azat Yeranosyan, shown through their own data: Yerevan climate, a deterministic autobattler, chess and heart disease models, Claude agents and a Riot API pipeline.">
+    <!-- partial:head -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#040906">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:site_name" content="Azat Yeranosyan">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://hisslyn.github.io/assets/images/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
     <link rel="preload" href="../../assets/fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/styles.min.css">
+    <script src="../js/site.min.js" defer></script>
+    <!-- /partial:head -->
+    <link rel="stylesheet" href="../css/components/projects.min.css">
+    <script src="../js/projects-stripes.min.js" defer></script>
+    <script src="../js/projects-fight.min.js" defer></script>
+    <script src="../js/projects-triage.min.js" defer></script>
 </head>
 <body>
+    <!-- partial:header -->
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <header class="dark-header">
-        <div class="logo-container">
-            <a href="index.html">
-                <img src="../../assets/images/logo.webp" alt="Azat Yeranosyan – home" class="logo" width="100" height="100">
-            </a>
-        </div>
-        <nav aria-label="Main navigation">
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="../../assets/images/logo.webp" alt="" width="40" height="40">
+            <span>Azat Yeranosyan</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <ul>
+                <li><a href="projects.html" aria-current="page">Projects</a></li>
                 <li><a href="cv.html">CV</a></li>
-                <li><a href="merch.html">Merch</a></li>
-                <li><a href="riotproject.html">Riot Project</a></li>
-                <li><a href="projects.html" class="active">Projects</a></li>
-                <li><a href="contactme.html">Contact Me</a></li>
-                <li><a href="secret.html">Super Secret</a></li>
+                <li><a href="chess.html">Chess</a></li>
                 <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
-                <li><a href="anonymous.html">Anonymous</a></li>
+                <li><a href="contactme.html">Contact</a></li>
             </ul>
         </nav>
+        <a class="menu-button" href="#site-map" data-menu-open>Menu <kbd>/</kbd></a>
     </header>
+    <dialog id="menu" class="menu" aria-label="All pages">
+        <div class="menu__bar">
+            <label class="visually-hidden" for="menu-filter">Filter pages</label>
+            <input id="menu-filter" type="text" placeholder="Where to?" autocomplete="off" spellcheck="false">
+            <button type="button" class="menu__close" data-menu-close>Close</button>
+        </div>
+        <ul class="menu__list">
+            <li><a href="index.html"><strong>Home</strong><span>Start here</span></a></li>
+            <li><a href="projects.html" aria-current="page"><strong>Projects</strong><span>Models, games and data</span></a></li>
+            <li><a href="cv.html"><strong>CV</strong><span>Work, study, languages</span></a></li>
+            <li><a href="chess.html"><strong>Chess</strong><span>Play against this website</span></a></li>
+            <li><a href="../../universe/transition.html?to=universe"><strong>Universe</strong><span>The same site, in orbit</span></a></li>
+            <li><a href="contactme.html"><strong>Contact</strong><span>Send me a message</span></a></li>
+            <li><a href="riotproject.html"><strong>Riot Project</strong><span>League, TFT and Valorant in Postgres</span></a></li>
+            <li><a href="translate.html"><strong>Translation</strong><span>English, Russian, Armenian</span></a></li>
+            <li><a href="merch.html"><strong>Merch</strong><span>Not for sale yet</span></a></li>
+            <li><a href="anonymous.html"><strong>Anonymous</strong><span>Mostly redacted</span></a></li>
+            <li><a href="secret.html"><strong>Super Secret</strong><span>Bring the password</span></a></li>
+        </ul>
+        <p class="menu__empty" hidden>No page by that name.</p>
+    </dialog>
+    <!-- /partial:header -->
     <main id="main-content">
-        <section id="projects">
+        <header class="page-head">
             <h1>Projects</h1>
-            <div class="projects-grid">
-                <article class="project-card">
-                    <a href="https://github.com/Hisslyn/chess_predictor" class="project-card__link">
-                        <img src="../../assets/images/chess-ml-800.webp"
-                            srcset="../../assets/images/chess-ml-800.webp 800w, ../../assets/images/chess-ml-1600.webp 1600w"
-                            sizes="(max-width: 768px) calc(100vw - 32px), 352px"
-                            alt="Chess Strategy Recommender preview"
-                            width="600" height="338">
-                        <div class="project-card__body">
-                            <h3>Chess Strategy Recommender</h3>
-                            <p class="project-card__meta">Machine Learning · XGBoost · Python</p>
-                            <p>Recommends per-round strategy (aggressive / solid / passive) in Swiss chess tournaments by predicting performance rating from game context. Trained on 37k games across 150 FIDE tournaments. Beats the Elo-only baseline by 50 MAE points.</p>
-                            <span class="project-card__cta">View demo <span aria-hidden="true">→</span></span>
+            <p class="lede">Six projects, shown through their own numbers where they have numbers. All the code is on GitHub.</p>
+        </header>
+
+        <section class="project" id="yerevan" aria-labelledby="yerevan-title">
+            <figure class="stripes" id="stripes">
+                <div class="stripes__field">
+                    <svg viewBox="0 0 760 100" preserveAspectRatio="none" role="img" aria-label="Warming stripes for Yerevan, one for each year from 1950 to 2025. Blue, colder years fill most of the first half. Orange and red, warmer years take over from 2010.">
+                        <g class="stripes__bars"><rect x="0" width="10.3" height="100" fill="#1f4f6f"/><rect x="10" width="10.3" height="100" fill="#1e3236"/><rect x="20" width="10.3" height="100" fill="#2d2c26"/><rect x="30" width="10.3" height="100" fill="#1f475f"/><rect x="40" width="10.3" height="100" fill="#212b26"/><rect x="50" width="10.3" height="100" fill="#7b2f1d"/><rect x="60" width="10.3" height="100" fill="#71b2da"/><rect x="70" width="10.3" height="100" fill="#1f3b47"/><rect x="80" width="10.3" height="100" fill="#3e2e25"/><rect x="90" width="10.3" height="100" fill="#1f4964"/><rect x="100" width="10.3" height="100" fill="#352d25"/><rect x="110" width="10.3" height="100" fill="#392e25"/><rect x="120" width="10.3" height="100" fill="#3a2e25"/><rect x="130" width="10.3" height="100" fill="#1f4052"/><rect x="140" width="10.3" height="100" fill="#357da9"/><rect x="150" width="10.3" height="100" fill="#2d6c94"/><rect x="160" width="10.3" height="100" fill="#a93f25"/><rect x="170" width="10.3" height="100" fill="#3c8dbc"/><rect x="180" width="10.3" height="100" fill="#1f3d4c"/><rect x="190" width="10.3" height="100" fill="#2a668c"/><rect x="200" width="10.3" height="100" fill="#432f25"/><rect x="210" width="10.3" height="100" fill="#1f4256"/><rect x="220" width="10.3" height="100" fill="#357da9"/><rect x="230" width="10.3" height="100" fill="#286187"/><rect x="240" width="10.3" height="100" fill="#2a678e"/><rect x="250" width="10.3" height="100" fill="#1f4d6c"/><rect x="260" width="10.3" height="100" fill="#2f729b"/><rect x="270" width="10.3" height="100" fill="#276186"/><rect x="280" width="10.3" height="100" fill="#1f4255"/><rect x="290" width="10.3" height="100" fill="#76301e"/><rect x="300" width="10.3" height="100" fill="#1e3134"/><rect x="310" width="10.3" height="100" fill="#3d2e25"/><rect x="320" width="10.3" height="100" fill="#58a2cf"/><rect x="330" width="10.3" height="100" fill="#1f4f6f"/><rect x="340" width="10.3" height="100" fill="#1f4c69"/><rect x="350" width="10.3" height="100" fill="#23577a"/><rect x="360" width="10.3" height="100" fill="#1d2c29"/><rect x="370" width="10.3" height="100" fill="#1f3841"/><rect x="380" width="10.3" height="100" fill="#215476"/><rect x="390" width="10.3" height="100" fill="#3a2e25"/><rect x="400" width="10.3" height="100" fill="#1d2b28"/><rect x="410" width="10.3" height="100" fill="#1f3943"/><rect x="420" width="10.3" height="100" fill="#bbe3fd"/><rect x="430" width="10.3" height="100" fill="#3c8dbc"/><rect x="440" width="10.3" height="100" fill="#1f3439"/><rect x="450" width="10.3" height="100" fill="#282c26"/><rect x="460" width="10.3" height="100" fill="#513023"/><rect x="470" width="10.3" height="100" fill="#1f445a"/><rect x="480" width="10.3" height="100" fill="#84311d"/><rect x="490" width="10.3" height="100" fill="#86321e"/><rect x="500" width="10.3" height="100" fill="#78301d"/><rect x="510" width="10.3" height="100" fill="#b64427"/><rect x="520" width="10.3" height="100" fill="#272b26"/><rect x="530" width="10.3" height="100" fill="#1e2e2e"/><rect x="540" width="10.3" height="100" fill="#1e3338"/><rect x="550" width="10.3" height="100" fill="#322d26"/><rect x="560" width="10.3" height="100" fill="#80301d"/><rect x="570" width="10.3" height="100" fill="#1e2a26"/><rect x="580" width="10.3" height="100" fill="#3d2e25"/><rect x="590" width="10.3" height="100" fill="#222b26"/><rect x="600" width="10.3" height="100" fill="#f49c75"/><rect x="610" width="10.3" height="100" fill="#1e2e2e"/><rect x="620" width="10.3" height="100" fill="#7f301c"/><rect x="630" width="10.3" height="100" fill="#673021"/><rect x="640" width="10.3" height="100" fill="#b64427"/><rect x="650" width="10.3" height="100" fill="#a73f24"/><rect x="660" width="10.3" height="100" fill="#533023"/><rect x="670" width="10.3" height="100" fill="#7d2f1c"/><rect x="680" width="10.3" height="100" fill="#ffd9b0"/><rect x="690" width="10.3" height="100" fill="#b94528"/><rect x="700" width="10.3" height="100" fill="#77301d"/><rect x="710" width="10.3" height="100" fill="#b14226"/><rect x="720" width="10.3" height="100" fill="#a53e24"/><rect x="730" width="10.3" height="100" fill="#e86f49"/><rect x="740" width="10.3" height="100" fill="#e0532f"/><rect x="750" width="10.3" height="100" fill="#e35c37"/></g>
+                        <line class="stripes__trend" x1="305" y1="66.75" x2="755" y2="21.75" vector-effect="non-scaling-stroke"/>
+                    </svg>
+                </div>
+                <div class="stripes__years" aria-hidden="true"><span>1950</span><span>1960</span><span>1970</span><span>1980</span><span>1990</span><span>2000</span><span>2010</span><span>2020</span></div>
+                <figcaption class="stripes__caption">
+                    <span class="stripes__key"><span class="data">7.7&nbsp;°C</span><svg viewBox="0 0 110 10" width="110" height="10" aria-hidden="true"><rect x="0" width="10" height="10" fill="#bfe6ff"/><rect x="10" width="10" height="10" fill="#75b4dc"/><rect x="20" width="10" height="10" fill="#3885b3"/><rect x="30" width="10" height="10" fill="#255c80"/><rect x="40" width="10" height="10" fill="#1f4051"/><rect x="50" width="10" height="10" fill="#1d2a26"/><rect x="60" width="10" height="10" fill="#583023"/><rect x="70" width="10" height="10" fill="#903620"/><rect x="80" width="10" height="10" fill="#cb4c2b"/><rect x="90" width="10" height="10" fill="#f08c65"/><rect x="100" width="10" height="10" fill="#ffd9b0"/></svg><span class="data">12.7&nbsp;°C</span></span>
+                    <span class="muted">Average temperature of each year in Yerevan. Data: <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a>, ERA5. <span class="stripes__trendnote">White line: trend since 1980.</span></span>
+                </figcaption>
+            </figure>
+            <div class="project__split">
+                <div>
+                    <h2 id="yerevan-title">Yerevan temperature</h2>
+                    <p class="muted project__made">Python, LightGBM, Jupyter</p>
+                    <a class="button button--quiet" href="https://github.com/Hisslyn/Yerevan_Temperature">Yerevan_Temperature on GitHub</a>
+                </div>
+                <div class="prose">
+                    <p>Each stripe is one year. Blue years were colder than the 76-year average of 10.2&nbsp;°C, red years were warmer, and dark ones sit close to it. Since 1980 the trend is 0.56&nbsp;°C per decade (95% interval 0.40 to 0.72). Eight of the ten warmest years came in 2010 or later.</p>
+                    <p>The project itself forecasts Yerevan’s daily temperature 1, 7 and 30 days ahead, with four models against simple baselines. Support vector regression did best on the test years, 2023 to 2025.</p>
+                    <table class="misses">
+                        <caption>Average miss in&nbsp;°C, by how far ahead</caption>
+                        <thead><tr><td></td><th scope="col">1 day</th><th scope="col">7 days</th><th scope="col">30 days</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Same as today</th><td>1.01</td><td>2.58</td><td>5.05</td></tr>
+                            <tr><th scope="row">Usual for the date</th><td>2.53</td><td>2.53</td><td>2.55</td></tr>
+                            <tr><th scope="row">Support vector regression</th><td>0.82</td><td>1.94</td><td>2.06</td></tr>
+                        </tbody>
+                    </table>
+                    <details class="years">
+                        <summary>All 76 yearly averages</summary>
+                        <p class="muted years__note">Monthly means weighted by the days in each month.</p>
+                        <div class="years__scroll" tabindex="0" role="region" aria-label="Yearly averages, scrollable">
+                            <table id="yearly">
+                                <caption>Average temperature in&nbsp;°C</caption>
+                                <thead><tr><td></td><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">1950s</th><td data-c="9.3621">9.36</td><td data-c="10.0132">10.01</td><td data-c="10.3281">10.33</td><td data-c="9.5397">9.54</td><td data-c="10.2249">10.22</td><td data-c="11.0192">11.02</td><td data-c="8.1992">8.20</td><td data-c="9.8132">9.81</td><td data-c="10.4679">10.47</td><td data-c="9.4830">9.48</td></tr>
+                                    <tr><th scope="row">1960s</th><td data-c="10.3880">10.39</td><td data-c="10.4227">10.42</td><td data-c="10.4329">10.43</td><td data-c="9.6858">9.69</td><td data-c="8.7795">8.78</td><td data-c="8.9830">8.98</td><td data-c="11.4244">11.42</td><td data-c="8.5863">8.59</td><td data-c="9.7582">9.76</td><td data-c="9.0619">9.06</td></tr>
+                                    <tr><th scope="row">1970s</th><td data-c="10.5173">10.52</td><td data-c="9.6408">9.64</td><td data-c="8.7713">8.77</td><td data-c="9.1181">9.12</td><td data-c="9.0468">9.05</td><td data-c="9.3962">9.40</td><td data-c="8.9107">8.91</td><td data-c="9.1252">9.13</td><td data-c="9.6548">9.65</td><td data-c="10.9775">10.98</td></tr>
+                                    <tr><th scope="row">1980s</th><td data-c="10.0352">10.04</td><td data-c="10.4633">10.46</td><td data-c="8.3614">8.36</td><td data-c="9.3619">9.36</td><td data-c="9.4322">9.43</td><td data-c="9.2529">9.25</td><td data-c="10.1584">10.16</td><td data-c="9.8819">9.88</td><td data-c="9.2921">9.29</td><td data-c="10.4345">10.43</td></tr>
+                                    <tr><th scope="row">1990s</th><td data-c="10.1745">10.17</td><td data-c="9.8627">9.86</td><td data-c="7.6981">7.70</td><td data-c="8.5893">8.59</td><td data-c="9.9688">9.97</td><td data-c="10.2811">10.28</td><td data-c="10.6448">10.64</td><td data-c="9.6014">9.60</td><td data-c="11.1005">11.10</td><td data-c="11.1184">11.12</td></tr>
+                                    <tr><th scope="row">2000s</th><td data-c="10.9937">10.99</td><td data-c="11.5326">11.53</td><td data-c="10.2726">10.27</td><td data-c="10.1005">10.10</td><td data-c="9.9831">9.98</td><td data-c="10.3701">10.37</td><td data-c="11.0674">11.07</td><td data-c="10.2041">10.20</td><td data-c="10.4590">10.46</td><td data-c="10.2375">10.24</td></tr>
+                                    <tr><th scope="row">2010s</th><td data-c="12.3255">12.33</td><td data-c="10.1019">10.10</td><td data-c="11.0623">11.06</td><td data-c="10.8405">10.84</td><td data-c="11.5389">11.54</td><td data-c="11.4132">11.41</td><td data-c="10.6557">10.66</td><td data-c="11.0436">11.04</td><td data-c="12.7255">12.73</td><td data-c="11.5658">11.57</td></tr>
+                                    <tr><th scope="row">2020s</th><td data-c="10.9847">10.98</td><td data-c="11.4964">11.50</td><td data-c="11.3929">11.39</td><td data-c="12.0397">12.04</td><td data-c="11.8844">11.88</td><td data-c="11.9310">11.93</td><td></td><td></td><td></td><td></td></tr>
+                                </tbody>
+                            </table>
                         </div>
-                    </a>
-                </article>
-                <article class="project-card">
-                  <a href="https://github.com/Hisslyn/ML-group-project" class="project-card__link">
-                    <img src="../../assets/images/heart-800.webp"
-                         srcset="../../assets/images/heart-800.webp 800w, ../../assets/images/heart-1600.webp 1600w"
-                         sizes="(max-width: 768px) calc(100vw - 32px), 352px"
-                         alt="Heart Disease Classification preview"
-                         width="600" height="338">
-                    <div class="project-card__body">
-                        <h3>Heart Disease Classification</h3>
-                        <p class="project-card__meta">Machine Learning · Python · NumPy</p>
-                        <p>Seven classifiers built from scratch (kNN, Naive Bayes, linear, logistic, LDA, QDA, decision tree) on the UCI Heart Disease dataset of 920 patients across four hospitals. Stratified evaluation, 5-fold cross-validation, and a fully interpretable decision tree as the headline model.</p>
-                        <span class="project-card__cta">View demo <span aria-hidden="true">→</span></span>
-                    </div>
-                  </a>
-                </article>
-                <div class="project-card project-card--placeholder" aria-hidden="true" role="presentation"></div>
+                    </details>
+                </div>
             </div>
         </section>
+
+        <section class="project project--wide-right" id="autobattler" aria-labelledby="autobattler-title">
+            <div class="project__text prose">
+                <h2 id="autobattler-title">Autobattler</h2>
+                <p class="muted project__made">TypeScript, PixiJS, Node, PostgreSQL. Work in progress.</p>
+                <p>An eight-player auto-battler where the server has the last word. It runs each fight to decide the result. Your browser then runs the same function from the same seed, only to draw it.</p>
+                <p>The two have to agree exactly, on every machine. So the combat engine uses whole numbers only, a fixed 30 ticks a second, and one seeded random generator, mulberry32. The repo has more than 1,380 tests, including recorded fights that must replay the same.</p>
+                <p><a class="button button--quiet" href="https://github.com/Hisslyn/autobattler">autobattler on GitHub</a></p>
+            </div>
+            <div class="fight" id="fight" hidden>
+                <form class="fight__form">
+                    <div class="field">
+                        <label for="fight-seed">Seed</label>
+                        <input id="fight-seed" type="text" value="sevan" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false">
+                    </div>
+                    <button class="button" type="submit">Fight</button>
+                    <button class="button button--quiet" type="button" data-fight-random>Random seed</button>
+                </form>
+                <div class="fight__boards">
+                    <figure>
+                        <canvas data-fight-board="server" role="img" aria-label="The fight as the server runs it"></canvas>
+                        <figcaption><span>Server</span> <span class="data" data-fight-hash="server"></span></figcaption>
+                    </figure>
+                    <figure>
+                        <canvas data-fight-board="client" role="img" aria-label="The fight as the client runs it"></canvas>
+                        <figcaption><span>Client</span> <span class="data" data-fight-hash="client"></span></figcaption>
+                    </figure>
+                </div>
+                <div class="fight__transport">
+                    <button class="button button--quiet" type="button" data-fight-play>Play</button>
+                    <input type="range" min="0" max="1" value="0" step="1" aria-label="Moment in the fight" data-fight-time>
+                </div>
+                <label class="fight__cheat"><input type="checkbox" data-fight-stray> Let the client roll the dice one extra time</label>
+                <p class="fight__result" role="status" data-fight-result></p>
+                <details class="fight__log">
+                    <summary>Event log, as the client recorded it</summary>
+                    <pre tabindex="0" role="region" aria-label="Event log" data-fight-log></pre>
+                </details>
+                <p class="muted fight__note">A small demonstration written for this page, with the same three rules. It is not the game’s code. Circles fight up close, triangles shoot, and the ring is health.</p>
+            </div>
+            <noscript><p class="muted">With JavaScript on, a small seeded fight runs here twice, to show that both runs match.</p></noscript>
+        </section>
+
+        <section class="project" id="chess" aria-labelledby="chess-title">
+            <div class="project__split">
+                <div>
+                    <h2 id="chess-title">Chess strategy model</h2>
+                    <p class="muted project__made">Python, XGBoost, SHAP</p>
+                    <a class="button button--quiet" href="https://github.com/Hisslyn/chess_predictor">chess_predictor on GitHub</a>
+                </div>
+                <div class="prose">
+                    <p>It is round 4 of 7 and your next opponent is rated 80 points above you. Attack, stay solid, or play for a draw? The model predicts the performance rating you would finish with for each choice, and recommends the highest.</p>
+                    <p>It learned from 35,728 games in 147 Swiss tournaments, with 29 of the tournaments kept back for testing. This is how far each approach lands from the real result there, on average.</p>
+                </div>
+            </div>
+            <figure class="ruler">
+                <table>
+                    <caption class="visually-hidden">Average error on 29 unseen tournaments, in rating points</caption>
+                    <thead class="visually-hidden"><tr><th scope="col">Approach</th><th scope="col">Average error</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Average of your rating bracket</th><td><b>168.1</b> <span>points off</span></td></tr>
+                        <tr><th scope="row">Elo maths</th><td><b>144.7</b> <span>points off</span></td></tr>
+                        <tr><th scope="row">The model</th><td><b>94.3</b> <span>points off</span></td></tr>
+                    </tbody>
+                </table>
+                <div class="ruler__axis" aria-hidden="true"><span>−150</span><span>−100</span><span>−50</span><span>real result</span><span>+50</span><span>+100</span><span>+150</span></div>
+            </figure>
+            <p class="project__after">Most of what the model uses is who is playing: title and rating carry 73% of its feature importance, the choice of strategy about 4%. In the README’s example, solid scores 2510, aggressive 2509 and passive 2481. The model calls a one-point lead marginal, which is fair for something that misses by 94.</p>
+        </section>
+
+        <section class="project project--wide-left" id="heart" aria-labelledby="heart-title">
+            <div class="project__text prose">
+                <h2 id="heart-title">Heart disease classification</h2>
+                <p class="muted project__made">Python, scikit-learn. Group project.</p>
+                <p>We trained eight scikit-learn models on the UCI Heart Disease data, 920 patients from four clinics, and tested them on 184 of those patients they had never seen.</p>
+                <p>Accuracy runs from 80% to 87%, which says little about the mistakes. The SVM misses the fewest sick patients, 6, and raises 19 false alarms. The decision tree raises only 10, and misses 26.</p>
+                <p><a class="button button--quiet" href="https://github.com/Hisslyn/ML-group-project">ML-group-project on GitHub</a></p>
+            </div>
+            <div class="triage" id="triage">
+                <div class="triage__dots" hidden>
+                    <div class="triage__group">
+                        <h3><span class="visually-hidden">Of the </span>102 with heart disease</h3>
+                        <div class="dots" data-dots="sick" aria-hidden="true"></div>
+                        <p><span class="dot dot--miss" aria-hidden="true"></span><b data-count="fn"></b> missed</p>
+                    </div>
+                    <div class="triage__group">
+                        <h3><span class="visually-hidden">Of the </span>82 without</h3>
+                        <div class="dots" data-dots="well" aria-hidden="true"></div>
+                        <p><span class="dot dot--alarm" aria-hidden="true"></span><b data-count="fp"></b> false alarms</p>
+                    </div>
+                    <p class="muted triage__note">One dot is one patient in the count, in no particular order.</p>
+                </div>
+                <table>
+                    <caption>184 test patients, eight models</caption>
+                    <thead><tr><th scope="col">Model</th><th scope="col">Missed</th><th scope="col">False alarms</th><th scope="col">Accuracy</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Support vector machine</th><td>6</td><td>19</td><td>86.4%</td></tr>
+                        <tr><th scope="row">k-nearest neighbours</th><td>10</td><td>15</td><td>86.4%</td></tr>
+                        <tr><th scope="row">Gaussian naive Bayes</th><td>11</td><td>13</td><td>87.0%</td></tr>
+                        <tr><th scope="row">Quadratic discriminant</th><td>11</td><td>13</td><td>87.0%</td></tr>
+                        <tr><th scope="row">Random forest</th><td>11</td><td>17</td><td>84.8%</td></tr>
+                        <tr><th scope="row">Logistic regression</th><td>11</td><td>19</td><td>83.7%</td></tr>
+                        <tr><th scope="row">Linear discriminant</th><td>15</td><td>17</td><td>82.6%</td></tr>
+                        <tr><th scope="row">Decision tree</th><td>26</td><td>10</td><td>80.4%</td></tr>
+                    </tbody>
+                </table>
+                <p class="visually-hidden" role="status" data-triage-status></p>
+                <p class="muted triage__note">This is a learning project on a public dataset. It gives no medical advice.</p>
+            </div>
+        </section>
+
+        <div class="project project--pair">
+            <section id="orchestra" aria-labelledby="orchestra-title">
+                <h2 id="orchestra-title">Orchestra</h2>
+                <p class="muted project__made">Python, Claude API, Claude Code</p>
+                <p>A command-line tool that runs a team of Claude agents. Personas think: they plan and review. Subagents do: they write code and run tests. One YAML file says who gets the work next.</p>
+                <ol class="flow">
+                    <li><b>architect</b> <span>thinks</span></li>
+                    <li><b>implementer</b> <span>does</span></li>
+                    <li><b>tester</b> <span>does</span></li>
+                    <li><b>security-reviewer</b> <span>thinks</span></li>
+                </ol>
+                <p class="muted">The default pipeline. A failure goes back to the architect or the implementer, and a run stops after 10 steps unless you say otherwise.</p>
+                <a class="button button--quiet" href="https://github.com/Hisslyn/orchestra">orchestra on GitHub</a>
+            </section>
+            <section id="riot" aria-labelledby="riot-title">
+                <h2 id="riot-title">Riot project</h2>
+                <p class="muted project__made">Python, SQLAlchemy, PostgreSQL</p>
+                <p>A pipeline that pulls League of Legends, Teamfight Tactics and Valorant matches from the Riot API into one PostgreSQL database. It has a page of its own, with a map of all 11 tables.</p>
+                <a class="button button--quiet" href="riotproject.html">Open the table map</a>
+            </section>
+        </div>
     </main>
-    <footer>
-        <p>© 2026 Azat Yeranosyan | Built with HTML &amp; CSS</p>
+    <!-- partial:footer -->
+    <footer class="site-footer" id="site-map">
+        <nav aria-label="All pages">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" aria-current="page">Projects</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="chess.html">Chess</a></li>
+                <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
+                <li><a href="contactme.html">Contact</a></li>
+                <li><a href="riotproject.html">Riot Project</a></li>
+                <li><a href="translate.html">Translation</a></li>
+                <li><a href="merch.html">Merch</a></li>
+                <li><a href="anonymous.html">Anonymous</a></li>
+                <li><a href="secret.html">Super Secret</a></li>
+            </ul>
+        </nav>
+        <ul class="site-footer__out">
+            <li><a href="https://github.com/Hisslyn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/azat-yeranosyan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+        <p>© 2026 Azat Yeranosyan. Designed and built with Claude Opus 5.6, in plain HTML, CSS and JavaScript.</p>
     </footer>
-    <audio id="bg-audio" muted playsinline preload="none">
-        <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
-    </audio>
-    <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">🔇</button>
-    <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
-    <button id="audio-next" type="button" aria-label="Next track">⏭</button>
+    <div class="player" data-muted="true">
+        <audio id="bg-audio" muted playsinline preload="none">
+            <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
+        </audio>
+        <button id="audio-next" type="button" aria-label="Next track">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3v10l7-5zM10 3v10h2.5V3z" fill="currentColor"/></svg>
+        </button>
+        <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
+        <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">
+            <span class="player__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="player__label" aria-hidden="true">Music</span>
+        </button>
+    </div>
     <script src="../js/audio.min.js" defer></script>
     <div class="drawer" id="promo-drawer">
         <div id="drawer-panel" class="drawer__panel">
@@ -88,5 +309,6 @@
         <button id="drawer-toggle" class="drawer__toggle" type="button" aria-expanded="false" aria-controls="drawer-panel" aria-label="Open promo panel">&gt;</button>
     </div>
     <script src="../js/drawer.min.js" defer></script>
+    <!-- /partial:footer -->
 </body>
 </html>

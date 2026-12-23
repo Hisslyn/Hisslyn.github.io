@@ -1,0 +1,361 @@
+.riot-notice {
+  max-width: 38em;
+}
+
+h2 {
+  margin-bottom: 2rem;
+}
+
+/* ---------- the four steps ---------- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem clamp(1rem, 2vw, 1.75rem);
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--line-strong);
+  counter-increment: step;
+  transition: border-color var(--quick) var(--ease);
+}
+
+.sync h3 {
+  font-size: var(--text-l);
+}
+
+.steps h4 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.steps h4::before,
+.steps button::before {
+  content: counter(step) ' ';
+  color: var(--phosphor);
+}
+
+.steps h4:has(button)::before {
+  content: none;
+}
+
+.steps button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The whole step is the target, not only its title. */
+.steps button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.steps li:hover {
+  border-color: var(--phosphor);
+}
+
+.steps li.is-on {
+  border-color: var(--apricot);
+}
+
+.steps p {
+  margin-top: 0.35rem;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ---------- the map ---------- */
+
+.schema__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  grid-template-rows: auto auto 1fr;
+  gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.sync {
+  margin-top: 1.5rem;
+}
+
+.map {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4.6fr);
+  gap: 2.5rem clamp(1.5rem, 3vw, 2.75rem);
+  align-items: center;
+}
+
+.map svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.map path {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  transition: stroke var(--quick) var(--ease);
+}
+
+.map path.is-soft {
+  stroke-dasharray: 3 5;
+  opacity: 0;
+}
+
+.map path.is-on {
+  stroke: var(--phosphor);
+  stroke-width: 2.5;
+  opacity: 1;
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: 0.2rem;
+  min-height: 76px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--tube);
+  color: var(--text);
+  font: 500 0.8125rem/1.35 var(--font-mono);
+  text-decoration: none;
+  transition: border-color var(--quick) var(--ease), background-color var(--quick) var(--ease), color var(--quick) var(--ease);
+}
+
+.node small {
+  color: var(--text-dim);
+  font-size: 0.75rem;
+}
+
+.node--accounts {
+  grid-row: 1 / span 3;
+  min-height: 9rem;
+}
+
+.node:hover {
+  border-color: var(--phosphor);
+  color: var(--phosphor-hot);
+}
+
+.node.is-lit {
+  border-color: var(--phosphor);
+  background: var(--phosphor-deep);
+}
+
+.node.is-lit small {
+  color: var(--text);
+}
+
+.node[aria-current] {
+  border-color: var(--apricot);
+  box-shadow: inset 0 0 0 1px var(--apricot);
+}
+
+.lane {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.lane h3 {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.lane--val h3 {
+  grid-column: 3 / -1;
+}
+
+.node--val_matches {
+  grid-column: 3;
+}
+
+.map__key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  font-size: var(--text-s);
+}
+
+.map__line {
+  display: inline-block;
+  width: 2rem;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  border-top: 2px solid var(--phosphor);
+}
+
+.map__line--soft {
+  border-top-style: dashed;
+}
+
+/* ---------- one table at a time, or all of them without JavaScript ---------- */
+
+.entities {
+  grid-row: 1 / span 3;
+  grid-column: 2;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.entities.is-live {
+  min-height: 39rem; /* the longest table, so the page keeps its height */
+  align-content: start;
+}
+
+.entity h3 {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.entity p {
+  margin-top: 0.75rem;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.entity ul {
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-s);
+}
+
+.entity li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding: 0.2rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.entity li span {
+  color: var(--text-dim);
+}
+
+/* ---------- notes ---------- */
+
+.riot-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--section) clamp(2rem, 6vw, 6rem);
+  margin-top: var(--section);
+}
+
+.riot-notes pre {
+  margin-bottom: 0;
+  overflow-x: auto;
+  font-size: var(--text-s);
+  line-height: 1.6;
+  font-variant-ligatures: none; /* keeps -- as two dashes */
+}
+
+.riot-legal {
+  max-width: 64ch;
+  margin-top: var(--section);
+  font-size: var(--text-s);
+}
+
+@media (max-width: 1000px) {
+  .schema__body,
+  .riot-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .schema__body .entities {
+    grid-row: auto;
+    grid-column: auto;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Accounts on top, two columns below, and room at both sides for the lines. */
+  .map {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-inline: 1.25rem;
+  }
+
+  .map .node {
+    min-height: 60px;
+  }
+
+  .node--accounts {
+    grid-row: auto;
+  }
+
+  .lane {
+    grid-column: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-template-rows: auto auto auto;
+    gap: 0.75rem;
+  }
+
+  .lane h3 {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .lane--val h3 {
+    grid-column: 2;
+  }
+
+  .node--lol_summoners,
+  .node--tft_summoners {
+    grid-area: 2 / 1;
+  }
+
+  .node--lol_ranked_stats,
+  .node--tft_ranked_stats {
+    grid-area: 3 / 1;
+  }
+
+  .node--lol_matches,
+  .node--tft_matches,
+  .node--val_matches {
+    grid-area: 2 / 2;
+  }
+
+  .node--lol_match_participants,
+  .node--tft_match_participants,
+  .node--val_match_players {
+    grid-area: 3 / 2;
+  }
+}

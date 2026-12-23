@@ -4,83 +4,362 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riot Project | Azat Yeranosyan</title>
-    <meta name="description" content="Look up League of Legends summoner stats by region.">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="A Python pipeline that pulls League of Legends, TFT and Valorant matches from the Riot API into PostgreSQL, with an interactive map of its 11 tables.">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
-    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
+    <meta property="og:title" content="Riot Project | Azat Yeranosyan">
+    <meta property="og:description" content="A Python pipeline that pulls League of Legends, TFT and Valorant matches from the Riot API into PostgreSQL, with an interactive map of its 11 tables.">
+    <!-- partial:head -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#040906">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:site_name" content="Azat Yeranosyan">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://hisslyn.github.io/assets/images/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
     <link rel="preload" href="../../assets/fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/styles.min.css">
+    <script src="../js/site.min.js" defer></script>
+    <!-- /partial:head -->
+    <link rel="stylesheet" href="../css/components/riot.min.css">
+    <script src="../js/riot.min.js" defer></script>
 </head>
 <body>
+    <!-- partial:header -->
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <header class="dark-header">
-        <div class="logo-container">
-            <a href="index.html">
-                <img src="../../assets/images/logo.webp" alt="Azat Yeranosyan – home" class="logo" width="100" height="100">
-            </a>
-        </div>
-        <nav aria-label="Main navigation">
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="cv.html">CV</a></li>
-                <li><a href="merch.html">Merch</a></li>
-                <li><a href="riotproject.html" class="active">Riot Project</a></li>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="../../assets/images/logo.webp" alt="" width="40" height="40">
+            <span>Azat Yeranosyan</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <ul>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="contactme.html">Contact Me</a></li>
-                <li><a href="secret.html">Super Secret</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="chess.html">Chess</a></li>
                 <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
-                <li><a href="anonymous.html">Anonymous</a></li>
+                <li><a href="contactme.html">Contact</a></li>
             </ul>
         </nav>
+        <a class="menu-button" href="#site-map" data-menu-open>Menu <kbd>/</kbd></a>
     </header>
+    <dialog id="menu" class="menu" aria-label="All pages">
+        <div class="menu__bar">
+            <label class="visually-hidden" for="menu-filter">Filter pages</label>
+            <input id="menu-filter" type="text" placeholder="Where to?" autocomplete="off" spellcheck="false">
+            <button type="button" class="menu__close" data-menu-close>Close</button>
+        </div>
+        <ul class="menu__list">
+            <li><a href="index.html"><strong>Home</strong><span>Start here</span></a></li>
+            <li><a href="projects.html"><strong>Projects</strong><span>Models, games and data</span></a></li>
+            <li><a href="cv.html"><strong>CV</strong><span>Work, study, languages</span></a></li>
+            <li><a href="chess.html"><strong>Chess</strong><span>Play against this website</span></a></li>
+            <li><a href="../../universe/transition.html?to=universe"><strong>Universe</strong><span>The same site, in orbit</span></a></li>
+            <li><a href="contactme.html"><strong>Contact</strong><span>Send me a message</span></a></li>
+            <li><a href="riotproject.html" aria-current="page"><strong>Riot Project</strong><span>League, TFT and Valorant in Postgres</span></a></li>
+            <li><a href="translate.html"><strong>Translation</strong><span>English, Russian, Armenian</span></a></li>
+            <li><a href="merch.html"><strong>Merch</strong><span>Not for sale yet</span></a></li>
+            <li><a href="anonymous.html"><strong>Anonymous</strong><span>Mostly redacted</span></a></li>
+            <li><a href="secret.html"><strong>Super Secret</strong><span>Bring the password</span></a></li>
+        </ul>
+        <p class="menu__empty" hidden>No page by that name.</p>
+    </dialog>
+    <!-- /partial:header -->
     <main id="main-content">
-        <section id="summoner-lookup">
+        <header class="page-head">
             <h1>Riot Project</h1>
-            <p class="page-subtitle">Look up League of Legends stats by region.</p>
-            <form action="#" method="get">
-                <fieldset>
-                    <legend class="visually-hidden">Summoner Lookup</legend>
-                    <div class="form-group">
-                        <label for="region">Region:</label>
-                        <select id="region" name="region" class="styled-dropdown" required>
-                            <option value="" disabled selected>Region</option>
-                            <option value="NA1">NA1</option>
-                            <option value="ME1">ME1</option>
-                            <option value="EUW1">EUW</option>
-                            <option value="EUN1">EUNE</option>
-                            <option value="OC1">OCE</option>
-                            <option value="KR">KR</option>
-                            <option value="JP1">JP1</option>
-                            <option value="BR1">BR1</option>
-                            <option value="LA2">LAS</option>
-                            <option value="LA1">LAN</option>
-                            <option value="RU">RU</option>
-                            <option value="TR1">TR1</option>
-                            <option value="SG2">SG2</option>
-                            <option value="PH2">PH2</option>
-                            <option value="TW2">TW2</option>
-                            <option value="VN2">VN2</option>
-                            <option value="TH2">TH2</option>
-                        </select>
+            <p class="lede">A Python pipeline that pulls League of Legends, Teamfight Tactics and Valorant matches from the Riot API into one PostgreSQL database.</p>
+            <p class="riot-notice">This page does no live lookups. It is a static site, and an API key here would be public. The pipeline runs from the command line, and below is a map of what it fills.</p>
+            <div class="button-row"><a class="button button--quiet" href="https://github.com/Hisslyn/riot-pg-project">riot-pg-project on GitHub</a></div>
+        </header>
+
+        <section class="schema" aria-labelledby="schema-title">
+            <h2 id="schema-title">Eleven tables</h2>
+            <div class="schema__body">
+                <nav class="map" id="map" aria-label="Tables">
+                    <a class="node node--accounts" href="#accounts">accounts <small>puuid</small></a>
+                    <div class="lane lane--lol">
+                        <h3>League of Legends</h3>
+                        <a class="node node--lol_summoners" href="#lol_summoners" data-parent="accounts">lol_<wbr>summoners <small>puuid</small></a>
+                        <a class="node node--lol_ranked_stats" href="#lol_ranked_stats" data-parent="lol_summoners">lol_<wbr>ranked_<wbr>stats <small>id, puuid</small></a>
+                        <a class="node node--lol_matches" href="#lol_matches">lol_<wbr>matches <small>match_id</small></a>
+                        <a class="node node--lol_match_participants" href="#lol_match_participants" data-parent="lol_matches">lol_<wbr>match_<wbr>participants <small>id, match_id</small></a>
                     </div>
-                    <div class="form-group">
-                        <label for="username">Summoner Name + #Tag:</label>
-                        <input type="text" id="username" name="username" placeholder="e.g. Player#TAG1" required>
+                    <div class="lane lane--tft">
+                        <h3>Teamfight Tactics</h3>
+                        <a class="node node--tft_summoners" href="#tft_summoners" data-parent="accounts">tft_<wbr>summoners <small>puuid</small></a>
+                        <a class="node node--tft_ranked_stats" href="#tft_ranked_stats" data-parent="tft_summoners">tft_<wbr>ranked_<wbr>stats <small>id, puuid</small></a>
+                        <a class="node node--tft_matches" href="#tft_matches">tft_<wbr>matches <small>match_id</small></a>
+                        <a class="node node--tft_match_participants" href="#tft_match_participants" data-parent="tft_matches">tft_<wbr>match_<wbr>participants <small>id, match_id</small></a>
                     </div>
-                    <button type="submit" class="dark-theme-button">Submit</button>
-                </fieldset>
-            </form>
+                    <div class="lane lane--val">
+                        <h3>Valorant</h3>
+                        <a class="node node--val_matches" href="#val_matches">val_<wbr>matches <small>match_id</small></a>
+                        <a class="node node--val_match_players" href="#val_match_players" data-parent="val_matches">val_<wbr>match_<wbr>players <small>id, match_id</small></a>
+                    </div>
+                </nav>
+                <p class="muted map__key" hidden><span><i class="map__line"></i> Foreign key</span> <span><i class="map__line map__line--soft"></i> Same <code>puuid</code>, no foreign key</span></p>
+                <div class="entities" id="entities">
+                    <article class="entity" id="accounts">
+                        <h3>accounts</h3>
+                        <p>One row per tracked player. <code>puuid</code> is the id that all three games share.</p>
+                        <ul>
+                            <li><code>puuid</code> <span>primary key</span></li>
+                            <li><code>game_name</code></li>
+                            <li><code>tag_line</code></li>
+                            <li><code>created_at</code></li>
+                            <li><code>updated_at</code></li>
+                        </ul>
+                        <p>Unique together: <code>game_name</code> and <code>tag_line</code>. Referenced by <a href="#lol_summoners">lol_<wbr>summoners</a> and <a href="#tft_summoners">tft_<wbr>summoners</a>.</p>
+                    </article>
+                    <article class="entity" id="lol_summoners">
+                        <h3>lol_<wbr>summoners</h3>
+                        <p>Summoner profile: level, icon and region.</p>
+                        <ul>
+                            <li><code>puuid</code> <span>primary key, foreign key to <a href="#accounts">accounts</a></span></li>
+                            <li><code>profile_icon_id</code></li>
+                            <li><code>summoner_level</code></li>
+                            <li><code>region</code></li>
+                            <li><code>last_updated</code></li>
+                        </ul>
+                        <p>Deleting the row in <a href="#accounts">accounts</a> deletes these too. Referenced by <a href="#lol_ranked_stats">lol_<wbr>ranked_<wbr>stats</a>.</p>
+                    </article>
+                    <article class="entity" id="lol_ranked_stats">
+                        <h3>lol_<wbr>ranked_<wbr>stats</h3>
+                        <p>Ranked standings, one row per queue.</p>
+                        <ul>
+                            <li><code>id</code> <span>primary key</span></li>
+                            <li><code>puuid</code> <span>foreign key to <a href="#lol_summoners">lol_<wbr>summoners</a></span></li>
+                            <li><code>queue_type</code></li>
+                            <li><code>tier</code></li>
+                            <li><code>rank</code></li>
+                            <li><code>league_points</code></li>
+                            <li><code>wins</code></li>
+                            <li><code>losses</code></li>
+                            <li><code>hot_streak</code></li>
+                            <li><code>last_updated</code></li>
+                        </ul>
+                        <p>Unique together: <code>puuid</code> and <code>queue_type</code>. Deleting the row in <a href="#lol_summoners">lol_<wbr>summoners</a> deletes these too.</p>
+                        <p>It points at the summoner, because there is no rank without a summoner profile.</p>
+                    </article>
+                    <article class="entity" id="lol_matches">
+                        <h3>lol_<wbr>matches</h3>
+                        <p>Duration, patch and mode of each match.</p>
+                        <ul>
+                            <li><code>match_id</code> <span>primary key</span></li>
+                            <li><code>game_duration</code></li>
+                            <li><code>game_version</code></li>
+                            <li><code>queue_id</code></li>
+                            <li><code>game_mode</code></li>
+                            <li><code>game_type</code></li>
+                            <li><code>game_start</code></li>
+                        </ul>
+                        <p>Referenced by <a href="#lol_match_participants">lol_<wbr>match_<wbr>participants</a>.</p>
+                        <p>Indexed on <code>game_start</code>, because every match query sorts by date. <code>game_duration</code> is in seconds.</p>
+                    </article>
+                    <article class="entity" id="lol_match_participants">
+                        <h3>lol_<wbr>match_<wbr>participants</h3>
+                        <p>Stats for all 10 players of a match.</p>
+                        <ul>
+                            <li><code>id</code> <span>primary key</span></li>
+                            <li><code>match_id</code> <span>foreign key to <a href="#lol_matches">lol_<wbr>matches</a></span></li>
+                            <li><code>puuid</code></li>
+                            <li><code>summoner_name</code></li>
+                            <li><code>champion_name</code></li>
+                            <li><code>champion_id</code></li>
+                            <li><code>team_id</code></li>
+                            <li><code>win</code></li>
+                            <li><code>kills</code></li>
+                            <li><code>deaths</code></li>
+                            <li><code>assists</code></li>
+                            <li><code>total_damage</code></li>
+                            <li><code>gold_earned</code></li>
+                            <li><code>vision_score</code></li>
+                            <li><code>cs</code></li>
+                            <li><code>position</code></li>
+                        </ul>
+                        <p>Unique together: <code>match_id</code> and <code>puuid</code>. Deleting the row in <a href="#lol_matches">lol_<wbr>matches</a> deletes these too.</p>
+                        <p>Only the tracked player has a row in <a href="#accounts">accounts</a>, so <code>puuid</code> has no foreign key here, on purpose. With one, every opponent would need an account row too.</p>
+                    </article>
+                    <article class="entity" id="tft_summoners">
+                        <h3>tft_<wbr>summoners</h3>
+                        <p>Summoner profile for Teamfight Tactics.</p>
+                        <ul>
+                            <li><code>puuid</code> <span>primary key, foreign key to <a href="#accounts">accounts</a></span></li>
+                            <li><code>summoner_level</code></li>
+                            <li><code>region</code></li>
+                            <li><code>last_updated</code></li>
+                        </ul>
+                        <p>Deleting the row in <a href="#accounts">accounts</a> deletes these too. Referenced by <a href="#tft_ranked_stats">tft_<wbr>ranked_<wbr>stats</a>.</p>
+                    </article>
+                    <article class="entity" id="tft_ranked_stats">
+                        <h3>tft_<wbr>ranked_<wbr>stats</h3>
+                        <p>Ranked standings, one row per queue.</p>
+                        <ul>
+                            <li><code>id</code> <span>primary key</span></li>
+                            <li><code>puuid</code> <span>foreign key to <a href="#tft_summoners">tft_<wbr>summoners</a></span></li>
+                            <li><code>queue_type</code></li>
+                            <li><code>tier</code></li>
+                            <li><code>rank</code></li>
+                            <li><code>league_points</code></li>
+                            <li><code>wins</code></li>
+                            <li><code>losses</code></li>
+                            <li><code>last_updated</code></li>
+                        </ul>
+                        <p>Unique together: <code>puuid</code> and <code>queue_type</code>. Deleting the row in <a href="#tft_summoners">tft_<wbr>summoners</a> deletes these too.</p>
+                        <p>It points at the summoner, because there is no rank without a summoner profile.</p>
+                    </article>
+                    <article class="entity" id="tft_matches">
+                        <h3>tft_<wbr>matches</h3>
+                        <p>Set and length of each match.</p>
+                        <ul>
+                            <li><code>match_id</code> <span>primary key</span></li>
+                            <li><code>game_datetime</code></li>
+                            <li><code>game_length</code></li>
+                            <li><code>game_variation</code></li>
+                            <li><code>tft_set_number</code></li>
+                        </ul>
+                        <p>Referenced by <a href="#tft_match_participants">tft_<wbr>match_<wbr>participants</a>.</p>
+                        <p>Indexed on <code>game_datetime</code>. <code>game_length</code> is in seconds.</p>
+                    </article>
+                    <article class="entity" id="tft_match_participants">
+                        <h3>tft_<wbr>match_<wbr>participants</h3>
+                        <p>Placement, level and augments for all 8 players.</p>
+                        <ul>
+                            <li><code>id</code> <span>primary key</span></li>
+                            <li><code>match_id</code> <span>foreign key to <a href="#tft_matches">tft_<wbr>matches</a></span></li>
+                            <li><code>puuid</code></li>
+                            <li><code>placement</code></li>
+                            <li><code>level</code></li>
+                            <li><code>last_round</code></li>
+                            <li><code>players_eliminated</code></li>
+                            <li><code>augments</code></li>
+                            <li><code>total_damage_to_players</code></li>
+                        </ul>
+                        <p>Unique together: <code>match_id</code> and <code>puuid</code>. <code>placement</code> must be from 1 to 8. Deleting the row in <a href="#tft_matches">tft_<wbr>matches</a> deletes these too.</p>
+                        <p><code>augments</code> is an array, the one exception to third normal form. It is always read and written as a set. Only the tracked player has a row in <a href="#accounts">accounts</a>, so <code>puuid</code> has no foreign key here, on purpose. With one, every opponent would need an account row too.</p>
+                    </article>
+                    <article class="entity" id="val_matches">
+                        <h3>val_<wbr>matches</h3>
+                        <p>Map, mode and queue of each match.</p>
+                        <ul>
+                            <li><code>match_id</code> <span>primary key</span></li>
+                            <li><code>map_id</code></li>
+                            <li><code>game_mode</code></li>
+                            <li><code>game_length</code></li>
+                            <li><code>queue_id</code></li>
+                            <li><code>game_start</code></li>
+                            <li><code>region</code></li>
+                        </ul>
+                        <p>Referenced by <a href="#val_match_players">val_<wbr>match_<wbr>players</a>.</p>
+                        <p>Indexed on <code>game_start</code>. <code>game_length</code> is in milliseconds.</p>
+                    </article>
+                    <article class="entity" id="val_match_players">
+                        <h3>val_<wbr>match_<wbr>players</h3>
+                        <p>Agent, score, kills, deaths, assists and hits for all 10 players.</p>
+                        <ul>
+                            <li><code>id</code> <span>primary key</span></li>
+                            <li><code>match_id</code> <span>foreign key to <a href="#val_matches">val_<wbr>matches</a></span></li>
+                            <li><code>puuid</code></li>
+                            <li><code>game_name</code></li>
+                            <li><code>tag_line</code></li>
+                            <li><code>agent_id</code></li>
+                            <li><code>team_id</code></li>
+                            <li><code>win</code></li>
+                            <li><code>kills</code></li>
+                            <li><code>deaths</code></li>
+                            <li><code>assists</code></li>
+                            <li><code>score</code></li>
+                            <li><code>headshots</code></li>
+                            <li><code>bodyshots</code></li>
+                            <li><code>legshots</code></li>
+                        </ul>
+                        <p>Unique together: <code>match_id</code> and <code>puuid</code>. Deleting the row in <a href="#val_matches">val_<wbr>matches</a> deletes these too.</p>
+                        <p>Only the tracked player has a row in <a href="#accounts">accounts</a>, so <code>puuid</code> has no foreign key here, on purpose. With one, every opponent would need an account row too. That is also why the names are stored again. It keeps the name a player had in that match, since Riot IDs can change.</p>
+                    </article>
+                </div>
+                <div class="sync">
+                    <h3>One sync fills them in four steps</h3>
+                    <ol class="steps" id="steps">
+                        <li data-tables="accounts"><h4>Account</h4><p>Turn a Riot ID into a <code>puuid</code>, then insert or update the account.</p></li>
+                        <li data-tables="lol_summoners tft_summoners"><h4>Profile</h4><p>Insert or update the summoner, by <code>puuid</code>.</p></li>
+                        <li data-tables="lol_ranked_stats tft_ranked_stats"><h4>Ranked</h4><p>Insert or update the standings, by <code>puuid</code> and queue.</p></li>
+                        <li data-tables="lol_match_participants lol_matches tft_matches tft_match_participants val_matches val_match_players"><h4>Matches</h4><p>Skip every match already stored. Fetch the rest, and save each with all its players.</p></li>
+                    </ol>
+                </div>
+            </div>
+            <p class="visually-hidden" role="status" id="map-status"></p>
         </section>
+
+        <div class="riot-notes">
+            <section aria-labelledby="safe-title">
+                <h2 id="safe-title">Safe to run twice</h2>
+                <div class="prose">
+                    <p>Each step commits on its own, so a crash keeps whatever was already done. Running it again adds no duplicates: accounts, profiles and ranks are updated in place, and stored matches are skipped.</p>
+                    <p>The client keeps to Riot’s developer limits, 20 requests a second and 100 every two minutes. If Riot still answers 429, it waits for as long as the <code>Retry-After</code> header says, and tries up to 3 times.</p>
+                    <pre class="panel" tabindex="0" role="region" aria-label="Command"><code>python main.py all --name "YourName" --tag NA1 \
+    --region na1 --val-region na</code></pre>
+                </div>
+            </section>
+            <section aria-labelledby="ask-title">
+                <h2 id="ask-title">Then ask it things</h2>
+                <div class="prose">
+                    <p>The repo has a file of queries. This one is the headshot rate of every Valorant player it has seen.</p>
+                    <pre class="panel" tabindex="0" role="region" aria-label="SQL query"><code>SELECT game_name, tag_line,
+       COUNT(*) AS matches,
+       ROUND(
+           SUM(headshots) * 100.0 /
+           NULLIF(SUM(headshots + bodyshots + legshots), 0), 1
+       ) AS hs_pct
+FROM val_match_players
+GROUP BY puuid, game_name, tag_line
+ORDER BY hs_pct DESC;</code></pre>
+                </div>
+            </section>
+        </div>
+
+        <p class="muted riot-legal">This project isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties.</p>
     </main>
-    <footer>
-        <p>© 2026 Azat Yeranosyan | Built with HTML &amp; CSS</p>
+    <!-- partial:footer -->
+    <footer class="site-footer" id="site-map">
+        <nav aria-label="All pages">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="chess.html">Chess</a></li>
+                <li><a href="../../universe/transition.html?to=universe">Universe</a></li>
+                <li><a href="contactme.html">Contact</a></li>
+                <li><a href="riotproject.html" aria-current="page">Riot Project</a></li>
+                <li><a href="translate.html">Translation</a></li>
+                <li><a href="merch.html">Merch</a></li>
+                <li><a href="anonymous.html">Anonymous</a></li>
+                <li><a href="secret.html">Super Secret</a></li>
+            </ul>
+        </nav>
+        <ul class="site-footer__out">
+            <li><a href="https://github.com/Hisslyn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/azat-yeranosyan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+        <p>© 2026 Azat Yeranosyan. Designed and built with Claude Opus 5.6, in plain HTML, CSS and JavaScript.</p>
     </footer>
-    <audio id="bg-audio" muted playsinline preload="none">
-        <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
-    </audio>
-    <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">🔇</button>
-    <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
-    <button id="audio-next" type="button" aria-label="Next track">⏭</button>
+    <div class="player" data-muted="true">
+        <audio id="bg-audio" muted playsinline preload="none">
+            <source src="../../assets/audio/Cosmic_Hippo_lavender.mp3" type="audio/mpeg">
+        </audio>
+        <button id="audio-next" type="button" aria-label="Next track">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3v10l7-5zM10 3v10h2.5V3z" fill="currentColor"/></svg>
+        </button>
+        <button id="audio-volume" type="button" aria-label="Volume 10 percent, click to change">10%</button>
+        <button id="audio-toggle" type="button" aria-label="Unmute background music" aria-pressed="false">
+            <span class="player__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="player__label" aria-hidden="true">Music</span>
+        </button>
+    </div>
     <script src="../js/audio.min.js" defer></script>
     <div class="drawer" id="promo-drawer">
         <div id="drawer-panel" class="drawer__panel">
@@ -89,5 +368,6 @@
         <button id="drawer-toggle" class="drawer__toggle" type="button" aria-expanded="false" aria-controls="drawer-panel" aria-label="Open promo panel">&gt;</button>
     </div>
     <script src="../js/drawer.min.js" defer></script>
+    <!-- /partial:footer -->
 </body>
 </html>

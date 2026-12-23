@@ -14,6 +14,7 @@ SKIP_DIRS = {"node_modules", ".git"}
 SKIP_SCHEMES = ("#", "http://", "https://", "//", "data:", "mailto:", "javascript:", "tel:")
 ATTR = re.compile(r'(?:href|src)\s*=\s*"([^"]+)"')
 CSP = 'http-equiv="Content-Security-Policy"'
+PARTIALS = os.path.join("src", "partials") + os.sep  # copied into pages by the build, not pages
 
 
 def tracked_html(root):
@@ -45,7 +46,8 @@ def html_files(root):
 
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    pages = tracked_html(root) or html_files(root)
+    pages = [p for p in tracked_html(root) or html_files(root)
+             if not os.path.relpath(p, root).startswith(PARTIALS)]
 
     broken = []
     no_csp = []
